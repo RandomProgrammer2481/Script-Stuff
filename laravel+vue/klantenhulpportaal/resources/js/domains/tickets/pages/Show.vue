@@ -36,14 +36,9 @@
         </div>
         <br>
         <br>
-        <Create v-if="isAdmin"></Create>
+        <ReactionCreate v-if="isAdmin"></ReactionCreate>
         <br>
-        <div v-if="reactions">
-            <div v-for="reaction in reactions">
-                <Edit :reaction="reaction" v-if="editingReactionId === reaction.id" @submitted="editingReactionId = null"></Edit>
-                <ReactionCard :reaction="reaction" @edit="editingReactionId = reaction.id"></ReactionCard>
-            </div>
-        </div>
+        <ReactionIndex :ticket-id="ticket_id"></ReactionIndex>
         <br>
         <div v-if="isAdmin">
             <p class="font-semibold">Notes</p>
@@ -61,11 +56,10 @@ import { reactionStore } from '../../reactions/store'
 import { auth } from '../../auth/store'
 import { userStore } from '../../users/store'
 import { statusStore } from '../../statuses/store'
-import Create from '../../reactions/components/Create.vue'
-import Edit from '../../reactions/components/Edit.vue'
-import ReactionCard from '../../reactions/components/ReactionCard.vue'
 import NoteIndex from '../../notes/components/NoteIndex.vue'
 import NoteCreate from '../../notes/components/NoteCreate.vue'
+import ReactionIndex from '../../reactions/components/ReactionIndex.vue'
+import ReactionCreate from '../../reactions/components/ReactionCreate.vue'
 
 
 const {isAdmin} = auth()

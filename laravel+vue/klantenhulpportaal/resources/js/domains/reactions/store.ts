@@ -37,7 +37,7 @@ export const reactionStore = {
         },
 
         create: async (ticketId: number, reaction: Reaction) => {
-                    const {data} = await postRequest(`tickets/${ticketId}/notes`, reaction);
+                    const {data} = await postRequest(`tickets/${ticketId}/reactions`, reaction);
                     if (!data ) return;
                     baseReactionStore.setters.set(data)
         

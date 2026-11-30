@@ -1,6 +1,7 @@
 <template>
     <form @submit.prevent="handleSubmit">
-        <textarea v-model="form.body" required></textarea>
+        <textarea cols="75" rows="2" v-model="form.body" required></textarea>
+        <br>
         <button type="submit">Opslaan</button>
     </form>
 </template>

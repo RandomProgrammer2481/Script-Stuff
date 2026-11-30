@@ -34,7 +34,7 @@ export const noteStore = {
             baseNoteStore.setters.clearAll()
             baseNoteStore.setters.setAll(data);
         },
-
+        //The reason we do it this way is so we don't have to trust the user for the correct ticket
         create: async (ticketId: number, note: Note) => {
             const {data} = await postRequest(`tickets/${ticketId}/notes`, note);
             if (!data ) return;

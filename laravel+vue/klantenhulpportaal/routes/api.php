@@ -58,9 +58,11 @@ Route::middleware(['auth:sanctum'])->group(function () {
     //Reactions
     Route::get('/tickets/{ticket}/reactions', [ReactionController::class, 'indexByTicket'])->can('view', 'ticket');
     
-    Route::post('/reactions', [ReactionController::class, 'store'])->can('create', Reaction::class);
+    Route::post('/tickets/{ticket}/reactions', [ReactionController::class, 'store'])->can('create', Reaction::class);
 
     Route::patch('/reactions/{reaction}', [ReactionController::class, 'update'])->can('update', 'reaction');
+    
+    Route::delete('/reactions/{reaction}', [ReactionController::class, 'destroy'])->can('forceDelete', 'reaction');
     
     //Users
     Route::get('/users', [UserController::class, 'index'])->can('viewAny', User::class);

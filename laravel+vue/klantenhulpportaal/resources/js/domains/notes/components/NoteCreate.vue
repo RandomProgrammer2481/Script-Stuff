@@ -8,8 +8,6 @@
 import { ref, Ref } from 'vue';
 import { Note, noteStore } from '../store';
 import Form from './Form.vue';
-import { Ticket } from '../../tickets/store';
-
 
 const props = defineProps({ticketId: Number})
 const ticket_id: Ref<number> = ref(Number(props.ticketId))

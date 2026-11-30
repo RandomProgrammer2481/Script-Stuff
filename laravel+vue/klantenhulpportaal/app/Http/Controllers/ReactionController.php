@@ -13,7 +13,6 @@ use Illuminate\Database\Eloquent\Builder;
 class ReactionController extends Controller
 {
     public function indexByTicket(Ticket $ticket){
-
         $reactions = Reaction::query()
             ->where('ticket_id', $ticket->id)
             ->orderByDesc('created_at')
@@ -39,5 +38,10 @@ class ReactionController extends Controller
         $reaction->update($request->validated());
 
         return new ReactionResource($reaction);
+    }
+
+    public function destroy(Reaction $reaction) {
+        $reaction->delete();
+        return response()->json(['message' => "Succesfully deleted"]);
     }
 }
