@@ -8,7 +8,6 @@ import { statusStore } from '../statuses/store';
 
 
 const user = ref<User | null>(null);
-
 const isAuthenticated = computed(() => user.value !== null);
 const isAdmin = computed(() => user.value?.is_admin === true);
 const userId = computed(() => user.value?.id ?? null);
@@ -24,6 +23,7 @@ async function logout() {
     await postRequest('/auth/logout', '');
     clearStores()
     user.value = null;
+    
 }
 
 

@@ -32,7 +32,7 @@ router.beforeEach(async (to) => {
     }
 
     if (to.meta.adminOnly && isAdmin.value === false) {
-        return { name: 'errors.403' }
+        return { name: 'errors.401' }
     }
 
     if (to.meta.ownerOnly) {
@@ -41,7 +41,7 @@ router.beforeEach(async (to) => {
         const ownerId  = await to.meta.ownerOnly(to)
 
         if (ownerId == null || userId.value == null || String(ownerId) !== String(userId.value)) {
-            return { name: 'errors.403' }
+            return { name: 'errors.401' }
         }
     }
 

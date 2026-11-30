@@ -1,28 +1,19 @@
 <template>
-  <div v-if="isAuthenticated" class="flex items-center gap-4 p-4 border-b">
-    <RouterLink :to="{ name: 'tickets.index' }">View ticket index</RouterLink>
-    <RouterLink :to="{ name: 'tickets.create' }">Make a new ticket</RouterLink>
-    <div v-if="isAdmin" class="flex items-center gap-4">
-      <RouterLink :to="{ name: 'categories.index' }">View category index</RouterLink>
-      <RouterLink :to="{ name: 'categories.create' }">Make a new category</RouterLink>
-    </div>
-    <a href="#" class="ml-auto" @click.prevent="handleLogout">Log out</a>
-  </div>
+<div v-if="isAuthenticated">
+  <AdminLayout v-if="isAdmin"></AdminLayout>
+  <UserLayout v-else></UserLayout>
+</div>
+<GuestLayout v-else></GuestLayout>
 
-  <RouterView class="p-4" />
 </template>
 
 <script setup lang="ts">
-import { RouterView} from 'vue-router';
 import { auth } from './domains/auth/store';
-import { router } from './router';
+import AdminLayout from './layouts/AdminLayout.vue';
+import GuestLayout from './layouts/GuestLayout.vue';
+import UserLayout from './layouts/UserLayout.vue';
 
-const {isAuthenticated, isAdmin, logout} = auth()
-
-const handleLogout = async () => {
-  await logout()
-  router.push({name: 'auth.login'})
-}
+const {isAdmin, isAuthenticated} = auth()
 
 </script>
 
