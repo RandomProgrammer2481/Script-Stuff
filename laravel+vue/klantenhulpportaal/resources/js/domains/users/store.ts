@@ -4,8 +4,10 @@ import { getRequest } from "../../services/http/index.js";
 
 export interface User {
     'id': number,
-    'name': string,
+    'first_name': string,
+    'last_name': string,
     'email': string,
+    'phone_number': string,
     'created_at': Date,
     'is_admin': boolean,
 };

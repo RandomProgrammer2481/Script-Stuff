@@ -1,6 +1,6 @@
 <template>
     <div>
-        <p>{{ reaction?.user.name }} reactionerde :</p>
+        <p>{{ reaction?.user.first_name }} reageerde:</p>
         <Form v-if="editing" :reaction="reaction" @submit="handleSubmit"></Form>
         <div v-else>
             <p>{{ reaction?.body }}</p>

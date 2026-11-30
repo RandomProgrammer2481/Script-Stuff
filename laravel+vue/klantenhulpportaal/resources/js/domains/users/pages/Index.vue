@@ -13,11 +13,11 @@
         <tbody>
             <tr v-for="user in users" :key="user.id" class="hover:bg-gray-50">
                 
-                <td class="border border-gray-300 px-4 py-2">{{ user.name }}</td>
-                <td class="border border-gray-300 px-4 py-2">{{ user.name }}</td>
+                <td class="border border-gray-300 px-4 py-2">{{ user.first_name }}</td>
+                <td class="border border-gray-300 px-4 py-2">{{ user.last_name }}</td>
                 <td class="border border-gray-300 px-4 py-2">{{ user.email }}</td>
                 <td class="border border-gray-300 px-4 py-2">{{ user.is_admin? "Admin": "Gebruiker" }}</td>
-                <td class="border border-gray-300 px-4 py-2"></td>
+                <td class="border border-gray-300 px-4 py-2">{{ user.phone_number }}</td>
                 <td class="border border-gray-300 px-4 py-2"></td>
             </tr>
         </tbody>

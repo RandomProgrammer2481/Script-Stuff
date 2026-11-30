@@ -2,7 +2,7 @@
     <div v-if="ticket">
         <div>
             <h3 class="text-2xl font-semibold">{{ ticket.title }}</h3>
-            <p>Aangemaakt door: {{ ticket.creator?.name }}</p>
+            <p>Aangemaakt door: {{ ticket.creator?.first_name }}</p>
             <p>Aangemaakt op: {{ ticket.created_at }}</p>
             <p>Laatste update op: {{ ticket.updated_at }}</p>
             <span class="flex flex-row gap-2">
@@ -19,12 +19,12 @@
                     </select>
                 </div>
                 <div>
-                    <p v-if="ticket.assignee">Deze ticket is toegewezen aan {{ ticket.assignee.name }}</p>
+                    <p v-if="ticket.assignee">Deze ticket is toegewezen aan {{ ticket.assignee?.first_name.concat(" ", ticket.assignee?.last_name) }}</p>
                     <form v-else @submit.prevent="handleAssigneeUpdate">
                         <label>Wijs dit ticket toe aan </label>
                         <select v-model="selectedAdminId">
                             <option :value="null" disabled>Select an admin</option>
-                            <option v-for="admin in admins" :key="admin.id" :value="admin.id">{{ admin.name }} </option>
+                            <option v-for="admin in admins" :key="admin.id" :value="admin.id">{{ admin.first_name.concat(" ", admin.last_name) }} </option>
                         </select>
                         <button type="submit" >confirm</button>
                     </form>

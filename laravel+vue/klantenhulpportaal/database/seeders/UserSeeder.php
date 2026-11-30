@@ -14,11 +14,11 @@ class UserSeeder extends Seeder
     public function run(): void
     {
         User::factory()->create([
-            'name' => 'User',
+            'first_name' => 'User',
             'email' => 'user@example.com',
         ]);
         User::factory()->create([
-            'name' => 'Admin',
+            'first_name' => 'Admin',
             'is_admin' => true,
             'email' => 'admin@example.com',
         ]);

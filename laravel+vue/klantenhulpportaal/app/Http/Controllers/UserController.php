@@ -7,7 +7,6 @@ use App\Http\Requests\ResetPasswordRequest;
 use App\Http\Resources\UserResource;
 use App\Models\User;
 use Illuminate\Auth\Events\PasswordReset;
-use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Password;
 use Illuminate\Validation\ValidationException;
@@ -18,7 +17,7 @@ class UserController extends Controller
     function index() {
         $users = User::query()
             ->orderByDesc('created_at')
-            ->orderBy('name')
+            ->orderBy('first_name')
             ->get();
 
         return UserResource::collection($users);
@@ -28,7 +27,7 @@ class UserController extends Controller
         $users = User::query()
             ->where('is_admin', true)
             ->orderByDesc('created_at')
-            ->orderBy('name')
+            ->orderBy('first_name')
             ->get();
 
         return UserResource::collection($users);
