@@ -1,7 +1,10 @@
 <template>
     <div v-if="ticket">
         <div>
-            <h3 class="text-2xl font-semibold">{{ ticket.title }}</h3>
+            <span class="flex flex-row gap-2">
+                <h3 class="text-3xl font-semibold">{{ ticket.title }}</h3>
+                <button class="ml-auto text-xl" @click="router.push({ name: 'tickets.edit', params: { id: ticket.id } })">Edit</button>
+            </span>
             <p>Aangemaakt door: {{ ticket.creator?.first_name }}</p>
             <p>Aangemaakt op: {{ ticket.created_at }}</p>
             <p>Laatste update op: {{ ticket.updated_at }}</p>
@@ -49,7 +52,7 @@
     </div>
 </template>
 <script setup lang="ts">
-import { useRoute } from 'vue-router'
+import { useRoute, useRouter } from 'vue-router'
 import { ticketStore } from '../store'
 import { onMounted, ref, watch } from 'vue'
 import { auth } from '../../auth/store'
@@ -63,6 +66,7 @@ import ReactionCreate from '../../reactions/components/ReactionCreate.vue'
 
 const {isAdmin} = auth()
 const route = useRoute()
+const router = useRouter()
 const ticket_id = Number(route.params.id)
 
 const ticket = ticketStore.getters.getById(ticket_id)

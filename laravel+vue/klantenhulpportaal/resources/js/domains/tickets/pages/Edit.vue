@@ -20,7 +20,7 @@ const ticket:ComputedRef<Ticket> = ticketStore.getters.getById(ticket_id)
 
 const handleSubmit = async (data: Ticket) => {
     await ticketStore.actions.update(ticket_id, data)
-    router.push({name: 'tickets.index'})
+    router.push({name: 'tickets.show', params: { id: ticket.value.id }})
 };
 
 onMounted( () => {
