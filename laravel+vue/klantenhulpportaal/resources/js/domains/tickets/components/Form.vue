@@ -11,7 +11,7 @@
 
         <label>Beschrijf het probleem:</label>
         <br>
-        <textarea v-model="form.body" required></textarea>
+        <textarea cols="75" rows="8" v-model="form.body" required></textarea>
         <br>
         <button type="submit">Opslaan</button>
     </form>

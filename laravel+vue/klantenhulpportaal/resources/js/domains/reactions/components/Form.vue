@@ -8,14 +8,15 @@
 
 <script setup lang="ts">
 import { Ref, ref } from 'vue';
+import { Reaction } from '../store';
 
 
 
-const props = defineProps({ reaction: Object });
+const props = defineProps<{reaction: Partial<Reaction>}>();
 
 const emit = defineEmits(['submit']);
 
-const form: Ref = ref({ ...props.reaction});
+const form: Ref<Partial<Reaction>> = ref({ ...props.reaction});
 
 const handleSubmit = () => emit('submit', form.value);
 </script>

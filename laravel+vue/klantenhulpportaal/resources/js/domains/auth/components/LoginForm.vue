@@ -1,6 +1,5 @@
 <template>
     <form @submit.prevent="handleSubmit">
-        
         <label>Email</label>
         <br>
         <input v-model="auth.email" type="email" required>

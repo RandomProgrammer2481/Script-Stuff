@@ -12,6 +12,12 @@ const isAuthenticated = computed(() => user.value !== null);
 const isAdmin = computed(() => user.value?.is_admin === true);
 const userId = computed(() => user.value?.id ?? null);
 
+export interface RegistrationUser extends User {
+    'password': string,
+    'password_confirmation': string,
+}
+
+
 async function fetchUser() {
     const { data } = await getRequest('/auth/me');
     if(!data) return;

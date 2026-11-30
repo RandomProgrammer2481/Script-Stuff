@@ -8,9 +8,10 @@
 
 <script setup lang="ts">
 import { Ref, ref } from 'vue';
+import { Note } from '../store';
 
 const emit = defineEmits(["submit"])
-const props = defineProps({note: Object})
+const props = defineProps<{note: Partial<Note>}>()
 const note: Ref = ref({...props.note})
 
 

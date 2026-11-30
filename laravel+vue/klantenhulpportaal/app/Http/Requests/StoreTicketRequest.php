@@ -25,7 +25,8 @@ class StoreTicketRequest extends FormRequest
         return [
             'title' => 'required|string|min:3|max:255',
             'body' => 'required|string|min:3|max:2047',
-            'categories' => 'required|array'
+            'categories' => 'required|array',
+            'categories.*' => 'exists:categories,id',
         ];
     }
 }

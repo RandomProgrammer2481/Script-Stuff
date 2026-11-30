@@ -1,16 +1,16 @@
 <template>
     <div>
-        <h2>Log In</h2>
-        <Form :credentials="credentials" @submit="handleSubmit" />
+        <h2>Log In or <RouterLink :to="{name: 'auth.register'}">Register instead</RouterLink></h2>
+        <LoginForm :credentials="credentials" @submit="handleSubmit" />
     </div>
 </template>
 
 <script setup lang="ts">
 import { ref } from 'vue';
-import Form from '../components/Form.vue';
 import { getRequest, postRequest } from '../../../services/http/index.js';
 import { auth } from './../../auth/store.js';
 import { useRouter } from 'vue-router';
+import LoginForm from '../components/LoginForm.vue';
 
 const router = useRouter();
 

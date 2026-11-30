@@ -18,7 +18,11 @@
                 <td class="border border-gray-300 px-4 py-2">{{ user.email }}</td>
                 <td class="border border-gray-300 px-4 py-2">{{ user.is_admin? "Admin": "Gebruiker" }}</td>
                 <td class="border border-gray-300 px-4 py-2">{{ user.phone_number }}</td>
-                <td class="border border-gray-300 px-4 py-2"></td>
+                <td class="border border-gray-300 px-4 py-2">
+                    <button @click="router.push({name: 'users.edit', params: { id: user.id } })">Edit</button>
+                     | 
+                    <button @click="userStore.actions.delete(user.id)">Verwijderen</button>
+                </td>
             </tr>
         </tbody>
     </table>
@@ -26,6 +30,9 @@
 <script setup lang="ts">
 import { onMounted } from 'vue';
 import { userStore } from '../store';
+import { useRouter } from 'vue-router';
+
+const router = useRouter()
 
 const users = userStore.getters.all
 

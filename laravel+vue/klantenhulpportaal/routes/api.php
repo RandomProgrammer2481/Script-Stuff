@@ -63,15 +63,21 @@ Route::middleware(['auth:sanctum'])->group(function () {
     Route::patch('/reactions/{reaction}', [ReactionController::class, 'update'])->can('update', 'reaction');
     
     Route::delete('/reactions/{reaction}', [ReactionController::class, 'destroy'])->can('forceDelete', 'reaction');
-    
+
     //Users
     Route::get('/users', [UserController::class, 'index'])->can('viewAny', User::class);
 
     Route::get('/users/admins', [UserController::class, 'getAdmins'])->can('viewAdmins', User::class);
+
+    Route::patch('/users/{user}', [UserController::class, 'update'])->can('update', 'user');
+
+    Route::delete('/users/{user}', [UserController::class, 'destroy'])->can('forceDelete', 'user');
 });
 
 Route::middleware(['guest:sanctum'])->group(function () {
     Route::post('/auth/login', [AuthController::class, 'login']);
+
+    Route::post('/users', [UserController::class, 'store']);
 
     Route::post('/auth/forgot-password', [UserController::class, 'requestPasswordResetLink'])->name('password.forgot');
 

@@ -53,14 +53,17 @@ class UserPolicy
         return true;
     }
 
+    public function update_password(User $user): bool
+    {
+        return true;
+    }
+
     /**
      * Determine whether the user can update the model.
      */
     public function update(User $user, User $model): Response
     {
-        return $user === $model
-            ? Response::allow()
-            : Response::deny('You are not authorized for this action');
+        return Response::deny('You are not authorized for this action');
     }
 
     /**

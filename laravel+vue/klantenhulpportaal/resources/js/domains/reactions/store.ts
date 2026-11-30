@@ -35,7 +35,7 @@ export const reactionStore = {
             baseReactionStore.setters.clearAll()
             baseReactionStore.setters.setAll(data);
         },
-
+        //The reason we do it this way is so we don't have to trust the user for the correct ticket
         create: async (ticketId: number, reaction: Reaction) => {
                     const {data} = await postRequest(`tickets/${ticketId}/reactions`, reaction);
                     if (!data ) return;
