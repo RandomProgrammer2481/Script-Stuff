@@ -14,7 +14,7 @@
             </tr>
         </thead>
         <tbody>
-            <tr v-for="ticket in tickets" :key="ticket.id" class="hover:bg-gray-50">
+            <tr @click="router.push()" v-for="ticket in tickets" :key="ticket.id" class="hover:bg-gray-50">
                 
                 <td class="border border-gray-300 px-4 py-2">{{ ticket.id }}</td>
                 <td class="border border-gray-300 px-4 py-2">
@@ -40,7 +40,9 @@
 <script setup lang="ts">
 import { onMounted } from 'vue';
 import { ticketStore } from '../store';
+import { useRouter } from 'vue-router';
 
+const router = useRouter()
 const tickets = ticketStore.getters.all;
 
 onMounted(async() => {

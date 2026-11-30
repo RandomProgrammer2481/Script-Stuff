@@ -52,7 +52,6 @@
 import { useRoute } from 'vue-router'
 import { ticketStore } from '../store'
 import { onMounted, ref, watch } from 'vue'
-import { reactionStore } from '../../reactions/store'
 import { auth } from '../../auth/store'
 import { userStore } from '../../users/store'
 import { statusStore } from '../../statuses/store'
@@ -67,14 +66,11 @@ const route = useRoute()
 const ticket_id = Number(route.params.id)
 
 const ticket = ticketStore.getters.getById(ticket_id)
-const reactions = reactionStore.getters.all
 const admins = userStore.getters.getAdmins()
 const statuses = statusStore.getters.all
 
-
 const selectedAdminId = ref<number | null>(null)
 const selectedStatusId = ref<number | null>(null)
-const editingReactionId = ref<number | null>(null)
 
 const handleAssigneeUpdate = async () => {
     if (selectedAdminId.value === null) return;
@@ -101,6 +97,5 @@ onMounted( async () => {
         await statusStore.actions.fetchAll()
     }
     await ticketStore.actions.fetchAll()
-    await reactionStore.actions.fetchByTicketId(ticket_id)
 });
 </script>
