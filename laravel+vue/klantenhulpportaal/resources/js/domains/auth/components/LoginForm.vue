@@ -11,7 +11,7 @@
             <label class="block font-medium">Wachtwoord</label>
             <input v-model="auth.password" type="password" required
                 class="w-full rounded border border-gray-300 px-3 py-2 focus:border-gray-500 focus:outline-none">
-            <RouterLink :to="{name: 'password.forgot'}" class="block text-gray-500 hover:text-gray-900">Forgot your password?</RouterLink>
+            <RouterLink :to="{name: 'password.forgot'}" class="block text-gray-500 hover:text-gray-900">Wachtwoord vergeten?</RouterLink>
         </div>
 
         <div class="flex justify-end">
