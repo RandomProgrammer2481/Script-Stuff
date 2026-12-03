@@ -7,10 +7,14 @@ use App\Http\Requests\ResetPasswordRequest;
 use App\Http\Requests\StoreUserRequest;
 use App\Http\Requests\UpdateUserRequest;
 use App\Http\Resources\UserResource;
+use App\Models\Note;
+use App\Models\Reaction;
+use App\Models\Ticket;
 use App\Models\User;
 use Illuminate\Auth\Events\PasswordReset;
 use Illuminate\Auth\Events\Registered;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Password;
 use Illuminate\Validation\ValidationException;
@@ -28,12 +32,8 @@ class UserController extends Controller
     }
 
     function store(StoreUserRequest $request) {
-        $validated = $request->safe();
-
-        $arguments = array_merge($validated->except('phone_number'), [
+        $arguments = array_merge($request->validated(), [
             'is_admin' => false,
-            // fill in validation
-            'phone_number' => $validated->only('phone_number'), 
         ]);
 
         $user = User::create($arguments);
@@ -52,8 +52,8 @@ class UserController extends Controller
 
     function destroy(User $user) {
         $user->delete();
-        
-        return response()->json(['message' => "Succesfully deleted"]);
+    
+        return response()->noContent();
     }
 
     function getAdmins() {

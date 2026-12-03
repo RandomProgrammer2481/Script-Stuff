@@ -1,23 +1,29 @@
 <template>
-    <div v-if="loading">
-        <h1>Loading...</h1>
-    </div>
-    <div v-else>
-        <form @submit.prevent="handleSubmit">
-            <label>Enter New Password:</label>
-            <br>
-            <input v-model="request.password" type="password" required>
-            <br>
-            <label>Confirm Password:</label>
-            <br>
-            <input v-model="request.password_confirmation" type="password" required>
-            <br>
-            <button type="submit">Change password</button>
-        </form>
+    <div class="mx-auto max-w-md rounded border border-gray-300 bg-white p-6 text-sm shadow-sm">
+        <h1 v-if="loading" class="text-gray-500">Loading...</h1>
+        <div v-else class="space-y-4">
+            <form @submit.prevent="handleSubmit" class="space-y-4">
+                <div class="space-y-1">
+                    <label class="block font-medium">Enter New Password:</label>
+                    <input v-model="request.password" type="password" required
+                        class="w-full rounded border border-gray-300 px-3 py-2 focus:border-gray-500 focus:outline-none">
+                </div>
+                <div class="space-y-1">
+                    <label class="block font-medium">Confirm Password:</label>
+                    <input v-model="request.password_confirmation" type="password" required
+                        class="w-full rounded border border-gray-300 px-3 py-2 focus:border-gray-500 focus:outline-none">
+                </div>
+                <div class="flex justify-end">
+                    <button type="submit" class="rounded border border-gray-300 bg-gray-100 px-4 py-2 hover:bg-gray-200">
+                        Change password
+                    </button>
+                </div>
+            </form>
 
-        <div v-if="error">
-        <h1>{{ error }}</h1>
-    </div>
+            <div v-if="error">
+                <h1 class="font-medium text-red-700">{{ error }}</h1>
+            </div>
+        </div>
     </div>
 </template>
 

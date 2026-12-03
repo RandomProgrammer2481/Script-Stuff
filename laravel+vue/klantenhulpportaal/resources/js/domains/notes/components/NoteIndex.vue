@@ -1,7 +1,6 @@
 <template>
-    <div v-for="note in sortedNotes">
-        <NoteCard :note="note" :key="note.id"></NoteCard>
-        <br>
+    <div class="space-y-4">
+        <NoteCard v-for="note in sortedNotes" :key="note.id" :note="note"></NoteCard>
     </div>
 </template>
 

@@ -30,6 +30,12 @@ export const storeModuleFactory = <T extends { id: number }>(moduleName: string)
     };
 
     const actions = {
+        fetchById: async (id: number) => {
+            const { data } = await getRequest(`${moduleName}/${id}`);
+            if (!data) return;
+            setters.replaceAll(data);
+        },
+
         fetchAll: async () => {
             const { data } = await getRequest(moduleName);
             if (!data) return;

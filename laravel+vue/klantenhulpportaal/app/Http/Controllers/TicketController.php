@@ -10,6 +10,7 @@ use Illuminate\Http\Request;
 
 class TicketController extends Controller
 { 
+
     public function index(Request $request){
         $user = $request->user();
 
@@ -62,5 +63,10 @@ class TicketController extends Controller
 
     public function show(Request $request, Ticket $ticket) {
         return new TicketResource($ticket);
+    }
+
+    public function destroy(Ticket $ticket) {
+        $ticket->delete();
+        return response()->json(['message' => "Succesfully deleted"]);
     }
 }

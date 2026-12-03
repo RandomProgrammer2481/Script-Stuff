@@ -1,53 +1,97 @@
 <template>
-    <div v-if="ticket">
-        <div>
-            <span class="flex flex-row gap-2">
-                <h3 class="text-3xl font-semibold">{{ ticket.title }}</h3>
-                <button class="ml-auto text-xl" @click="router.push({ name: 'tickets.edit', params: { id: ticket.id } })">Edit</button>
-            </span>
-            <p>Aangemaakt door: {{ ticket.creator?.first_name }}</p>
-            <p>Aangemaakt op: {{ ticket.created_at }}</p>
-            <p>Laatste update op: {{ ticket.updated_at }}</p>
-            <span class="flex flex-row gap-2">
-                <p>Categorieën: </p>
-                <p v-for="category in ticket.categories">{{category.title}}, </p>
-            </span>
-            <div v-if="isAdmin">
-                <div>
-                    <label>Status: </label>
-                    <select v-model="selectedStatusId" @change="handleStatusUpdate">
-                        <option v-for="status in statuses" :key="status.id" :value="status.id">
-                            {{ status.title }}
-                        </option>
+    <div v-if="ticket" class="mx-auto grid max-w-5xl gap-6 text-sm lg:grid-cols-3">
+
+        <!-- Ticket -->
+        <div class="space-y-4 self-start rounded border border-gray-300 bg-white p-6 shadow-sm lg:col-span-2">
+            <div class="flex items-start gap-2">
+                <h3 class="text-2xl font-semibold">{{ ticket.title }}</h3>
+                    <div class="ml-auto">
+                        <button class="rounded border border-gray-300 bg-gray-100 px-4 py-2 mr-1 hover:bg-gray-200"
+                            @click="router.push({ name: 'tickets.edit', params: { id: ticket.id } })">Edit</button>
+                        <button class="rounded border border-gray-300 bg-gray-100 px-4 py-2 ml-1 hover:bg-gray-200"
+                            @click="ticketStore.actions.delete(ticket.id)">Verwijderen</button>
+                    </div>
+            </div>
+            <p class="whitespace-pre-wrap border-t border-gray-300 pt-4">{{ ticket.body }}</p>
+        </div>
+
+        <!-- Details sidebar -->
+        <div class="space-y-4 self-start rounded border border-gray-300 bg-white p-4 shadow-sm lg:col-start-3 lg:row-span-2 lg:row-start-1">
+            <div class="space-y-1">
+                <p class="text-xs font-medium uppercase text-gray-500">Status</p>
+                <select v-if="isAdmin" v-model="selectedStatusId" @change="handleStatusUpdate"
+                    class="w-full rounded border border-gray-300 bg-white px-2 py-1 focus:border-gray-500 focus:outline-none">
+                    <option v-for="status in statuses" :key="status.id" :value="status.id">
+                        {{ status.title }}
+                    </option>
+                </select>
+                <p v-else>{{ ticket.status?.title }}</p>
+            </div>
+
+            <div v-if="isAdmin" class="space-y-1">
+                <p class="text-xs font-medium uppercase text-gray-500">Toegewezen aan</p>
+                <p v-if="ticket.assignee">Deze ticket is toegewezen aan {{ ticket.assignee?.first_name.concat(" ", ticket.assignee?.last_name)}}</p>
+                <form v-else @submit.prevent="handleAssigneeUpdate" class="space-y-2">
+                    <label class="block">Wijs dit ticket toe aan </label>
+                    <select v-model="selectedAdminId"
+                        class="w-full rounded border border-gray-300 bg-white px-2 py-1 focus:border-gray-500 focus:outline-none">
+                        <option :value="null" disabled>Select an admin</option>
+                        <option v-for="admin in admins" :key="admin.id" :value="admin.id">{{ admin.first_name.concat(" ", admin.last_name)}} </option>
                     </select>
-                </div>
-                <div>
-                    <p v-if="ticket.assignee">Deze ticket is toegewezen aan {{ ticket.assignee?.first_name.concat(" ", ticket.assignee?.last_name) }}</p>
-                    <form v-else @submit.prevent="handleAssigneeUpdate">
-                        <label>Wijs dit ticket toe aan </label>
-                        <select v-model="selectedAdminId">
-                            <option :value="null" disabled>Select an admin</option>
-                            <option v-for="admin in admins" :key="admin.id" :value="admin.id">{{ admin.first_name.concat(" ", admin.last_name) }} </option>
-                        </select>
-                        <button type="submit" >confirm</button>
-                    </form>
+                    <button type="submit"
+                        class="rounded border border-gray-300 bg-gray-100 px-3 py-1 hover:bg-gray-200">confirm</button>
+                </form>
+            </div>
+
+            <div class="space-y-1 border-t border-gray-300 pt-4">
+                <p class="text-xs font-medium uppercase text-gray-500">Categorieën</p>
+                <div class="flex flex-wrap gap-1">
+                    <span v-for="category in ticket.categories" :key="category.id"
+                        class="rounded border border-gray-300 bg-gray-100 px-2 py-0.5 text-xs">{{ category.title }}</span>
                 </div>
             </div>
-            <p v-else> Status: {{ ticket.status?.title }}</p>
-            <br>
-            <p>{{ ticket.body }}</p>
+
+            <div class="space-y-1">
+                <p class="text-xs font-medium uppercase text-gray-500">Aangemaakt door</p>
+                <p>{{ ticket.creator?.first_name ?? 'Verwijderd'}}</p>
+            </div>
+
+            <div class="space-y-1">
+                <p class="text-xs font-medium uppercase text-gray-500">Aangemaakt op</p>
+                <p>{{ ticket.created_at }}</p>
+            </div>
+
+            <div class="space-y-1">
+                <p class="text-xs font-medium uppercase text-gray-500">Laatste update op</p>
+                <p>{{ ticket.updated_at }}</p>
+            </div>
         </div>
-        <br>
-        <br>
-        <ReactionCreate v-if="isAdmin"></ReactionCreate>
-        <br>
-        <ReactionIndex :ticket-id="ticket_id"></ReactionIndex>
-        <br>
-        <div v-if="isAdmin">
-            <p class="font-semibold">Notes</p>
-            <NoteCreate :ticket-id="ticket_id"></NoteCreate>
-            <br>
-            <NoteIndex :ticket-id="ticket_id"></NoteIndex>
+
+        <!-- Tabs: Reacties / Notes -->
+        <div class="flex flex-wrap gap-x-6 gap-y-4 self-start lg:col-span-2">
+            <input type="radio" name="ticket-tab" id="tab-reacties" class="peer/reacties sr-only" checked>
+            <input v-if="isAdmin" type="radio" name="ticket-tab" id="tab-notes" class="peer/notes sr-only">
+
+            <label for="tab-reacties"
+                class="cursor-pointer border-b-2 border-transparent pb-2 font-medium text-gray-500 hover:text-gray-900
+                       peer-checked/reacties:border-gray-900 peer-checked/reacties:text-gray-900">
+                Reacties
+            </label>
+            <label v-if="isAdmin" for="tab-notes"
+                class="cursor-pointer border-b-2 border-transparent pb-2 font-medium text-gray-500 hover:text-gray-900
+                       peer-checked/notes:border-gray-900 peer-checked/notes:text-gray-900">
+                Notes
+            </label>
+
+            <div class="hidden w-full space-y-4 peer-checked/reacties:block">
+                <ReactionCreate v-if="isAdmin"></ReactionCreate>
+                <ReactionIndex :ticket-id="ticket_id"></ReactionIndex>
+            </div>
+
+            <div v-if="isAdmin" class="hidden w-full space-y-4 peer-checked/notes:block">
+                <NoteCreate :ticket-id="ticket_id"></NoteCreate>
+                <NoteIndex :ticket-id="ticket_id"></NoteIndex>
+            </div>
         </div>
     </div>
 </template>

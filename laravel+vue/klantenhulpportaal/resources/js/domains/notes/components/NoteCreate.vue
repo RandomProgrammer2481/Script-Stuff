@@ -1,6 +1,8 @@
 <template>
-    <p>Create a Note</p>
-    <Form :note="note" @submit="handleSubmit"></Form>
+    <div class="space-y-2 rounded border border-gray-300 bg-white p-4 text-sm shadow-sm">
+        <h2 class="font-semibold">Maak een notitie</h2>
+        <Form :note="note" @submit="handleSubmit" />
+    </div>
 </template>
 
 

@@ -1,7 +1,6 @@
 <template>
-    <div v-for="reaction in sortedreactions">
-        <ReactionCard :reaction="reaction" :key="reaction.id"></reactionCard>
-        <br>
+    <div class="space-y-4">
+        <ReactionCard v-for="reaction in sortedreactions" :key="reaction.id" :reaction="reaction"></ReactionCard>
     </div>
 </template>
 

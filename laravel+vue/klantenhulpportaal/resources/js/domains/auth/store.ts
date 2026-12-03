@@ -5,18 +5,19 @@ import { ticketStore } from '../tickets/store';
 import { categoryStore } from '../categories/store';
 import { reactionStore } from '../reactions/store';
 import { statusStore } from '../statuses/store';
+import { useRouter } from 'vue-router';
 
 
 const user = ref<User | null>(null);
 const isAuthenticated = computed(() => user.value !== null);
 const isAdmin = computed(() => user.value?.is_admin === true);
 const userId = computed(() => user.value?.id ?? null);
+const isVerified = computed(() => user.value?.email_verified_at !== null? true : false)
 
 export interface RegistrationUser extends User {
     'password': string,
     'password_confirmation': string,
 }
-
 
 async function fetchUser() {
     const { data } = await getRequest('/auth/me');
@@ -27,11 +28,12 @@ async function fetchUser() {
 
 async function logout() {
     await postRequest('/auth/logout', '');
-    clearStores()
-    user.value = null;
-    
 }
 
+function reset() {
+    clearStores()
+    user.value = null;
+}
 
 // clear the stores on logout
 function clearStores() {
@@ -44,9 +46,11 @@ function clearStores() {
 export function auth() {
     return {
         isAuthenticated,
+        isVerified,
         isAdmin,
         userId,
         logout,
         fetchUser,
+        reset,
     }    
 }

@@ -16,68 +16,73 @@ use App\Models\User;
 use Illuminate\Support\Facades\Route;
 
 Route::middleware(['auth:sanctum'])->group(function () {
-    
-    //Tickets
-
-    Route::get('/tickets', [TicketController::class, 'index'])->can('viewAny', Ticket::class);
-
-    Route::post('/tickets', [TicketController::class, 'store'])->can('create', Ticket::class);
-
-    Route::get('/tickets/{ticket}', [TicketController::class, 'show'])->can('view', 'ticket');
-
-    Route::patch('/tickets/{ticket}/assignee', [TicketController::class, 'assign'])->can('assignAdmin', Ticket::class);
-
-    Route::patch('/tickets/{ticket}/status', [TicketController::class, 'updateStatus'])->can('updateStatus', Ticket::class);
-
-    Route::patch('/tickets/{ticket}', [TicketController::class, 'update'])->can('update', 'ticket');
-
     //Authentication
     Route::post('/auth/logout', [AuthController::class, 'logout']);
 
-    //Categories
-    Route::get('/categories', [CategoryController::class, 'index'])->can('viewAny', Category::class);
+    //Email verification
+    Route::post('/email/verification-notification', [AuthController::class, 'resendVerificationEmail'])->middleware(['throttle:6,1'])->name('verification.send');;
 
-    Route::post('/categories', [CategoryController::class, 'store'])->can('create', Category::class);
+    Route::middleware(['verified'])->group(function () {
+        //Tickets
+        Route::get('/tickets', [TicketController::class, 'index'])->can('viewAny', Ticket::class);
 
-    Route::patch('/categories/{category}', [CategoryController::class, 'update'])->can('update', 'category');
+        Route::post('/tickets', [TicketController::class, 'store'])->can('create', Ticket::class);
 
-    Route::delete('/categories/{category}', [CategoryController::class, 'destroy'])->can('forceDelete', 'category');
+        Route::get('/tickets/{ticket}', [TicketController::class, 'show'])->can('view', 'ticket');
 
-    //Notes
-    Route::get('/tickets/{ticket}/notes', [NoteController::class, 'indexByTicket'])->can('viewAny', Note::class);
-    
-    Route::post('/tickets/{ticket}/notes', [NoteController::class, 'store'])->can('create', Note::class);
+        Route::patch('/tickets/{ticket}/assignee', [TicketController::class, 'assign'])->can('assignAdmin', Ticket::class);
 
-    Route::patch('/notes/{note}', [NoteController::class, 'update'])->can('update', 'note');
+        Route::patch('/tickets/{ticket}/status', [TicketController::class, 'updateStatus'])->can('updateStatus', Ticket::class);
 
-    Route::delete('/notes/{note}', [NoteController::class, 'destroy'])->can('forceDelete', 'note');
-    
-    //Statuses
-    Route::get('/statuses', [StatusController::class, 'index'])->can('viewAny', Status::class);
+        Route::patch('/tickets/{ticket}', [TicketController::class, 'update'])->can('update', 'ticket');
 
-    //Reactions
-    Route::get('/tickets/{ticket}/reactions', [ReactionController::class, 'indexByTicket'])->can('view', 'ticket');
-    
-    Route::post('/tickets/{ticket}/reactions', [ReactionController::class, 'store'])->can('create', Reaction::class);
+        Route::delete('/tickets/{ticket}', [TicketController::class, 'destroy'])->can('forceDelete', 'ticket');
 
-    Route::patch('/reactions/{reaction}', [ReactionController::class, 'update'])->can('update', 'reaction');
-    
-    Route::delete('/reactions/{reaction}', [ReactionController::class, 'destroy'])->can('forceDelete', 'reaction');
+        //Categories
+        Route::get('/categories', [CategoryController::class, 'index'])->can('viewAny', Category::class);
 
-    //Users
-    Route::get('/users', [UserController::class, 'index'])->can('viewAny', User::class);
+        Route::post('/categories', [CategoryController::class, 'store'])->can('create', Category::class);
 
-    Route::get('/users/admins', [UserController::class, 'getAdmins'])->can('viewAdmins', User::class);
+        Route::patch('/categories/{category}', [CategoryController::class, 'update'])->can('update', 'category');
 
-    Route::patch('/users/{user}', [UserController::class, 'update'])->can('update', 'user');
+        Route::delete('/categories/{category}', [CategoryController::class, 'destroy'])->can('forceDelete', 'category');
 
-    Route::delete('/users/{user}', [UserController::class, 'destroy'])->can('forceDelete', 'user');
+        //Notes
+        Route::get('/tickets/{ticket}/notes', [NoteController::class, 'indexByTicket'])->can('viewAny', Note::class);
+        
+        Route::post('/tickets/{ticket}/notes', [NoteController::class, 'store'])->can('create', Note::class);
+
+        Route::patch('/notes/{note}', [NoteController::class, 'update'])->can('update', 'note');
+
+        Route::delete('/notes/{note}', [NoteController::class, 'destroy'])->can('forceDelete', 'note');
+        
+        //Statuses
+        Route::get('/statuses', [StatusController::class, 'index'])->can('viewAny', Status::class);
+
+        //Reactions
+        Route::get('/tickets/{ticket}/reactions', [ReactionController::class, 'indexByTicket'])->can('view', 'ticket');
+        
+        Route::post('/tickets/{ticket}/reactions', [ReactionController::class, 'store'])->can('create', Reaction::class);
+
+        Route::patch('/reactions/{reaction}', [ReactionController::class, 'update'])->can('update', 'reaction');
+        
+        Route::delete('/reactions/{reaction}', [ReactionController::class, 'destroy'])->can('forceDelete', 'reaction');
+
+        //Users
+        Route::get('/users', [UserController::class, 'index'])->can('viewAny', User::class);
+
+        Route::get('/users/admins', [UserController::class, 'getAdmins'])->can('viewAdmins', User::class);
+
+        Route::patch('/users/{user}', [UserController::class, 'update'])->can('update', 'user');
+
+        Route::delete('/users/{user}', [UserController::class, 'destroy'])->can('forceDelete', 'user');
+    });
 });
 
 Route::middleware(['guest:sanctum'])->group(function () {
-    Route::post('/auth/login', [AuthController::class, 'login']);
+    Route::post('/auth/login', [AuthController::class, 'login'])->middleware('throttle:6,1');
 
-    Route::post('/users', [UserController::class, 'store']);
+    Route::post('/users', [UserController::class, 'store'])->middleware('throttle:6,1');
 
     Route::post('/auth/forgot-password', [UserController::class, 'requestPasswordResetLink'])->name('password.forgot');
 
@@ -85,5 +90,5 @@ Route::middleware(['guest:sanctum'])->group(function () {
 });
 
 
-
+Route::get('/email/verify/{id}/{hash}', [AuthController::class, 'verifyEmail'])->middleware('signed')->name('verification.verify');
 Route::get('/auth/me', [AuthController::class, 'me']);

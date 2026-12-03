@@ -1,6 +1,6 @@
 <template>
-    <div>
-        <h2>Maak een nieuwe Ticket</h2>
+    <div class="mx-auto max-w-xl space-y-4">
+        <h2 class="text-lg font-semibold">Maak een nieuwe Ticket</h2>
         <Form :ticket="ticket" @submit="handleSubmit" />
     </div>
 </template>

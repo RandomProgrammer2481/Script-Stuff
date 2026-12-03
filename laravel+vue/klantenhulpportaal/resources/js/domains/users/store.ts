@@ -9,6 +9,7 @@ export interface User {
     'email': string,
     'phone_number': string,
     'created_at': Date,
+    'email_verified_at': Date
     'is_admin': boolean,
 };
 

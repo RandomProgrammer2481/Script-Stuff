@@ -1,19 +1,29 @@
 <template>
-    <form @submit.prevent="handleSubmit">
-        <label>Titel:</label>
-        <br>
-        <input v-model="form.title" type="text" required />
-        <br>
-        <label>Categories: </label>
-        <br>
-        <multiselect v-model="form.categories" mode="tags" :options="options"></multiselect>
-        <br>
+    <form @submit.prevent="handleSubmit"
+        class="w-full space-y-4 rounded border border-gray-300 bg-white p-6 text-sm shadow-sm">
+        <div class="space-y-1">
+            <label class="block font-medium">Titel:</label>
+            <input v-model="form.title" type="text" required
+                class="w-full rounded border border-gray-300 px-3 py-2 focus:border-gray-500 focus:outline-none" />
+        </div>
 
-        <label>Beschrijf het probleem:</label>
-        <br>
-        <textarea cols="75" rows="8" v-model="form.body" required></textarea>
-        <br>
-        <button type="submit">Opslaan</button>
+        <div class="space-y-1">
+            <label class="block font-medium">Categories:</label>
+            <multiselect v-model="form.categories" mode="tags" :options="options"></multiselect>
+        </div>
+
+        <div class="space-y-1">
+            <label class="block font-medium">Beschrijf het probleem:</label>
+            <textarea rows="8" v-model="form.body" required
+                class="w-full rounded border border-gray-300 px-3 py-2 focus:border-gray-500 focus:outline-none"></textarea>
+        </div>
+
+        <div class="flex justify-end">
+            <button type="submit"
+                class="rounded border border-gray-300 bg-gray-100 px-4 py-2 hover:bg-gray-200">
+                Opslaan
+            </button>
+        </div>
     </form>
 </template>
 

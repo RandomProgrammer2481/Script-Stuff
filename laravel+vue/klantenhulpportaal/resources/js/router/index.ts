@@ -15,7 +15,7 @@ declare module 'vue-router' {
     }
 }
 
-const { isAuthenticated, isAdmin, userId, fetchUser} = auth()
+const { isAuthenticated, isAdmin, userId, isVerified, fetchUser} = auth()
 
 export const router = createRouter({
     history: createWebHistory(),
@@ -24,14 +24,18 @@ export const router = createRouter({
 
 router.beforeEach(async (to) => {
     await fetchUser()
-    
+
     if (to.meta.public) return true
 
-    if (isAuthenticated.value === false) {
+    if (!isAuthenticated.value) {
         return { name: 'auth.login' }
     }
 
-    if (to.meta.adminOnly && isAdmin.value === false) {
+    if (!isVerified.value) {
+        return { name: 'auth.verify'}
+    }
+
+    if (to.meta.adminOnly && !isAdmin.value) {
         return { name: 'errors.401' }
     }
 

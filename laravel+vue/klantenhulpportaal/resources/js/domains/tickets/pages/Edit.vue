@@ -1,6 +1,6 @@
 <template>
-    <div>
-        <h2>Pas de ticket aan</h2>
+    <div class="mx-auto max-w-xl space-y-4">
+        <h2 class="text-lg font-semibold">Pas de ticket aan</h2>
         <Form v-if="ticket" :ticket="ticket" @submit="handleSubmit" />
     </div>
 </template>

@@ -1,19 +1,26 @@
 <template>
-    <form @submit.prevent="handleSubmit">
-        <label>Email</label>
-        <br>
-        <input v-model="auth.email" type="email" required>
-        <br>
-        <label>Wachtwoord</label>
-        <br>
-        <input v-model="auth.password" type="password" required>
-        <br>
-        <RouterLink :to="{name: 'password.forgot'}">Forgot your password?</RouterLink>
-        <br>
-        <button type="submit">Inloggen.</button>
-        <br>
-        <br>
-        <div class="text-red-900 font-bold" v-if="getMessage">
+    <form @submit.prevent="handleSubmit"
+        class="w-full space-y-4 rounded border border-gray-300 bg-white p-6 text-sm shadow-sm">
+        <div class="space-y-1">
+            <label class="block font-medium">Email</label>
+            <input v-model="auth.email" type="email" required
+                class="w-full rounded border border-gray-300 px-3 py-2 focus:border-gray-500 focus:outline-none">
+        </div>
+
+        <div class="space-y-1">
+            <label class="block font-medium">Wachtwoord</label>
+            <input v-model="auth.password" type="password" required
+                class="w-full rounded border border-gray-300 px-3 py-2 focus:border-gray-500 focus:outline-none">
+            <RouterLink :to="{name: 'password.forgot'}" class="block text-gray-500 hover:text-gray-900">Forgot your password?</RouterLink>
+        </div>
+
+        <div class="flex justify-end">
+            <button type="submit" class="rounded border border-gray-300 bg-gray-100 px-4 py-2 hover:bg-gray-200">
+                Inloggen.
+            </button>
+        </div>
+
+        <div class="font-medium text-red-700" v-if="getMessage">
             {{ getMessage }}
         </div>
     </form>

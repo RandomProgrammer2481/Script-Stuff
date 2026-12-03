@@ -1,5 +1,7 @@
 <template>
-    <Form :user="user" @submit="handleSubmit"></Form>
+    <div class="mx-auto max-w-xl">
+        <Form :user="user" @submit="handleSubmit"></Form>
+    </div>
 </template>
 
 <script setup lang="ts">

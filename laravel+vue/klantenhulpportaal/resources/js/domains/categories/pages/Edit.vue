@@ -1,6 +1,6 @@
 <template>
-    <div>
-        <h2>Pas de categorie aan</h2>
+    <div class="mx-auto max-w-xl space-y-4">
+        <h2 class="text-lg font-semibold">Pas de categorie aan</h2>
         <Form :category="category" @submit="handleSubmit" />
     </div>
 </template>
