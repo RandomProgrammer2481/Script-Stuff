@@ -41,7 +41,7 @@
 
         <div class="flex justify-end">
             <button type="submit" class="rounded border border-gray-300 bg-gray-100 px-4 py-2 hover:bg-gray-200">
-                Inloggen.
+                Opslaan.
             </button>
         </div>
 
