@@ -49,7 +49,7 @@ const loading = ref(false)
 const handleSubmit = async() => {
     loading.value = true;
     try {
-        await postRequest('/reset-password', request.value);
+        await postRequest('/auth/reset-password', request.value);
         router.push({name: 'auth.login'})
     } catch(e:any) {
         error.value = e.message

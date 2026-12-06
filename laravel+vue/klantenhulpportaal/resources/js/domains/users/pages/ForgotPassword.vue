@@ -30,7 +30,7 @@ const loading = ref(false)
 const handleSubmit = async() => {
     loading.value = true;
      try {
-        await postRequest('/forgot-password', {email: email.value});
+        await postRequest('/auth/forgot-password', {email: email.value});
         
     } catch(e:any) {
         error.value = e.message
