@@ -16,14 +16,6 @@ export const storeModuleFactory = <T extends { id: number }>(moduleName: string)
 
         set: (item: T) => state.value[item.id] = Object.freeze(item),
         
-        clearAll: () => {state.value = {}},
-
-        replaceAll: (items: T[]) => {
-            const next: Record<string | number, Readonly<T>> = {};
-            for (const item of items) next[item.id] = Object.freeze(item);
-            state.value = next;
-        },
-
         deleteById: (id: number) => {
             delete state.value[id];
         }
@@ -33,13 +25,13 @@ export const storeModuleFactory = <T extends { id: number }>(moduleName: string)
         fetchById: async (id: number) => {
             const { data } = await getRequest(`${moduleName}/${id}`);
             if (!data) return;
-            setters.replaceAll(data);
+            setters.set(data);
         },
-
+        
         fetchAll: async () => {
             const { data } = await getRequest(moduleName);
             if (!data) return;
-            setters.replaceAll(data);
+            setters.setAll(data);
         },
         
         create: async (item: T) => {

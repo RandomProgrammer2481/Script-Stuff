@@ -10,11 +10,11 @@ const ticketOwnerId = async (to: RouteLocationNormalized) => {
     let ticket = ticketStore.getters.getById(id).value
 
     if (!ticket) {
-        await ticketStore.actions.fetchAll()   // or a fetchById(id) if you add one
+        await ticketStore.actions.fetchById(id)   // or a fetchById(id) if you add one
         ticket = ticketStore.getters.getById(id).value
     }
 
-    return ticket?.creator?.id
+    return ticket.creator_id
 }
 
 

@@ -27,7 +27,8 @@ export const ticketStore = {
             baseTicketStore.setters.set(data);
         },
         updateStatus: async (ticketId: number, status_id: number) => {
-            const { data } = await patchRequest(`tickets/${ticketId}/status`, status_id)
+            const status = {'status_id' : status_id}
+            const { data } = await patchRequest(`tickets/${ticketId}/status`, status)
             if (!data) return;
             baseTicketStore.setters.set(data);
         }

@@ -51,22 +51,22 @@ class TicketController extends Controller
 
     public function assign(Request $request, Ticket $ticket){
         $validated = $request->validate([
-            'assignee_id' => 'number|required|exists:users,id'
+            'assignee_id' => 'integer|required|exists:users,id'
         ]);
 
         $ticket->update($validated);
 
-        return new TicketResource($ticket->fresh(['assignee_id']));
+        return new TicketResource($ticket->fresh(['assignee']));
     }
 
     public function updateStatus(Request $request, Ticket $ticket){
         $validated = $request->validate([
-            'status_id' => 'number|required|exists:statuses,id'
+            'status_id' => 'integer|required|exists:statuses,id'
         ]);
 
         $ticket->update($validated);
 
-        return new TicketResource($ticket->fresh(['status_id']));
+        return new TicketResource($ticket->fresh(['status']));
     }
 
 

@@ -32,7 +32,6 @@ export const reactionStore = {
         fetchByTicketId: async (ticketId: number) => {
             const {data} = await getRequest(`tickets/${ticketId}/reactions`);
             if (!data) return;
-            baseReactionStore.setters.clearAll()
             baseReactionStore.setters.setAll(data);
         },
         //The reason we do it this way is so we don't have to trust the user for the correct ticket

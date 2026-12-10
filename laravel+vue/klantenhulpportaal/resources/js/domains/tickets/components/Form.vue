@@ -31,14 +31,15 @@
 import { computed, onMounted, Ref, ref } from 'vue';
 import { Category, categoryStore } from '../../categories/store';
 import Multiselect from '@vueform/multiselect'
+import { Ticket } from '../store';
 
 
-const props = defineProps({ ticket: Object });
+const props = defineProps<{ ticket: Ticket }>();
 
 const emit = defineEmits(['submit']);
 
 const form: Ref = ref({ ...props.ticket,
-    categories: (props.ticket?.categories).map((c: Category) => (c.id)),
+    category_ids: (props.ticket?.category_ids).map((id: number) => (id)),
 });
 
 const categories = categoryStore.getters.all

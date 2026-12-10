@@ -31,7 +31,6 @@ export const noteStore = {
         fetchByTicketId: async (ticketId: number) => {
             const {data} = await getRequest(`tickets/${ticketId}/notes`);
             if (!data) return;
-            baseNoteStore.setters.clearAll()
             baseNoteStore.setters.setAll(data);
         },
         //The reason we do it this way is so we don't have to trust the user for the correct ticket

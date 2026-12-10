@@ -24,10 +24,9 @@ export const userStore = {
     setters: {...baseUserStore.setters},
     actions: {...baseUserStore.actions,
         fetchAdmins: async () => {
-            baseUserStore.setters.clearAll()
-                const {data} = await getRequest(`users/admins`);
-                if (!data) return;
-                baseUserStore.setters.setAll(data);
+            const {data} = await getRequest(`users/admins`);
+            if (!data) return;
+            baseUserStore.setters.setAll(data);
         }
     }
 }

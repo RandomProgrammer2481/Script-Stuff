@@ -42,4 +42,8 @@
               [&>a]:text-gray-500 [&>a:hover]:text-gray-900
               [&>a.router-link-exact-active]:font-medium [&>a.router-link-exact-active]:text-gray-900;
     }
+
+    select {
+        @apply w-full rounded border border-gray-300 bg-white px-2 py-1 focus:border-gray-500 focus:outline-none;
+    }
 }

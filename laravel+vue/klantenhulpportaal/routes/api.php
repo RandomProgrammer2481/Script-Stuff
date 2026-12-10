@@ -73,6 +73,8 @@ Route::middleware(['auth:sanctum'])->group(function () {
 
         Route::get('/users/admins', [UserController::class, 'getAdmins'])->can('viewAdmins', User::class);
 
+        Route::get('/users/{user}', [UserController::class, 'show'])->can('view', 'user');
+
         Route::patch('/users/{user}', [UserController::class, 'update'])->can('update', 'user');
 
         Route::delete('/users/{user}', [UserController::class, 'destroy'])->can('forceDelete', 'user');

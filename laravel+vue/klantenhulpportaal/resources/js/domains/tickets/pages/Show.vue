@@ -3,69 +3,18 @@
 
         <!-- Ticket -->
         <div class="space-y-4 self-start rounded border border-gray-300 bg-white p-6 shadow-sm lg:col-span-2">
-            <div class="flex items-start gap-2">
+            <div class="flex items-start">
                 <h3 class="text-2xl font-semibold">{{ ticket.title }}</h3>
                     <div class="ml-auto">
-                        <button class="rounded border border-gray-300 bg-gray-100 px-4 py-2 mr-1 hover:bg-gray-200"
-                            @click="router.push({ name: 'tickets.edit', params: { id: ticket.id } })">Edit</button>
-                        <button class="rounded border border-gray-300 bg-gray-100 px-4 py-2 ml-1 hover:bg-gray-200"
-                            @click="ticketStore.actions.delete(ticket.id)">Verwijderen</button>
+                        <button @click="router.push({ name: 'tickets.edit', params: { id: ticket.id } })">Edit</button>
+                        <button @click="ticketStore.actions.delete(ticket.id)">Verwijderen</button>
                     </div>
             </div>
             <p class="whitespace-pre-wrap border-t border-gray-300 pt-4">{{ ticket.body }}</p>
         </div>
 
         <!-- Details sidebar -->
-        <div class="space-y-4 self-start rounded border border-gray-300 bg-white p-4 shadow-sm lg:col-start-3 lg:row-span-2 lg:row-start-1">
-            <div class="space-y-1">
-                <p class="detailTitle">Status</p>
-                <select v-if="isAdmin" v-model="selectedStatusId" @change="handleStatusUpdate"
-                    class="w-full rounded border border-gray-300 bg-white px-2 py-1 focus:border-gray-500 focus:outline-none">
-                    <option v-for="status in statuses" :key="status.id" :value="status.id">
-                        {{ status.title }}
-                    </option>
-                </select>
-                <p v-else>{{ ticket.status?.title }}</p>
-            </div>
-
-            <div v-if="isAdmin" class="space-y-1">
-                <p class="detailTitle">Toegewezen aan</p>
-                <p v-if="ticket.assignee">Deze ticket is toegewezen aan {{ ticket.assignee?.first_name.concat(" ", ticket.assignee?.last_name)}}</p>
-                <form v-else @submit.prevent="handleAssigneeUpdate" class="space-y-2">
-                    <label class="block">Wijs dit ticket toe aan </label>
-                    <select v-model="selectedAdminId"
-                        class="w-full rounded border border-gray-300 bg-white px-2 py-1 focus:border-gray-500 focus:outline-none">
-                        <option :value="null" disabled>Select an admin</option>
-                        <option v-for="admin in admins" :key="admin.id" :value="admin.id">{{ admin.first_name.concat(" ", admin.last_name)}} </option>
-                    </select>
-                    <button type="submit"
-                        class="rounded border border-gray-300 bg-gray-100 px-3 py-1 hover:bg-gray-200">confirm</button>
-                </form>
-            </div>
-
-            <div class="space-y-1 border-t border-gray-300 pt-4">
-                <p class="detailTitle">Categorieën</p>
-                <div class="flex flex-wrap gap-1">
-                    <span v-for="category in ticket.categories" :key="category.id"
-                        class="rounded border border-gray-300 bg-gray-100 px-2 py-0.5 text-xs">{{ category.title }}</span>
-                </div>
-            </div>
-
-            <div class="space-y-1">
-                <p class="detailTitle">Aangemaakt door</p>
-                <p>{{ ticket.creator?.first_name ?? 'Verwijderd'}}</p>
-            </div>
-
-            <div class="space-y-1">
-                <p class="detailTitle">Aangemaakt op</p>
-                <p>{{ ticket.created_at }}</p>
-            </div>
-
-            <div class="space-y-1">
-                <p class="detailTitle">Laatste update op</p>
-                <p>{{ ticket.updated_at }}</p>
-            </div>
-        </div>
+        <Sidebar :ticket_id="ticket_id"></Sidebar>
 
         <!-- Tabs: Reacties / Notes -->
         <div class="flex flex-wrap gap-x-6 gap-y-4 self-start lg:col-span-2">
@@ -100,12 +49,14 @@ import { useRoute, useRouter } from 'vue-router'
 import { ticketStore } from '../store'
 import { onMounted, ref, watch } from 'vue'
 import { auth } from '../../auth/store'
-import { userStore } from '../../users/store'
-import { statusStore } from '../../statuses/store'
+import { User, userStore } from '../../users/store'
+import { Status, statusStore } from '../../statuses/store'
 import NoteIndex from '../../notes/components/NoteIndex.vue'
 import NoteCreate from '../../notes/components/NoteCreate.vue'
 import ReactionIndex from '../../reactions/components/ReactionIndex.vue'
 import ReactionCreate from '../../reactions/components/ReactionCreate.vue'
+import { Category, categoryStore } from '../../categories/store'
+import Sidebar from '../components/Sidebar.vue'
 
 
 const {isAdmin} = auth()
@@ -114,35 +65,19 @@ const router = useRouter()
 const ticket_id = Number(route.params.id)
 
 const ticket = ticketStore.getters.getById(ticket_id)
-const admins = userStore.getters.getAdmins()
-const statuses = statusStore.getters.all
 
-const selectedAdminId = ref<number | null>(null)
-const selectedStatusId = ref<number | null>(null)
 
-const handleAssigneeUpdate = async () => {
-    if (selectedAdminId.value === null) return;
-    await ticketStore.actions.assign(ticket_id, selectedAdminId.value);
-    
-};
-
-const handleStatusUpdate = async () => {
-    if (selectedStatusId.value === null) return;
-    await ticketStore.actions.updateStatus(ticket_id, selectedStatusId.value);
-    await ticketStore.actions.fetchAll(); 
-};
-
-watch(
-    () => ticket.value?.status?.id,
-    (id) => { selectedStatusId.value = id ?? null },
-    { immediate: true }
-)
 
 onMounted( async () => {
     if (isAdmin.value === true) {
         await userStore.actions.fetchAdmins()
-        await statusStore.actions.fetchAll()
     }
-    await ticketStore.actions.fetchAll()
+    await ticketStore.actions.fetchById(ticket_id)
+    await Promise.allSettled([
+        userStore.actions.fetchById(ticket.value.creator_id),
+        ticket.value.assignee_id ? userStore.actions.fetchById(ticket.value.assignee_id) : null,
+        categoryStore.actions.fetchAll(),
+        statusStore.actions.fetchAll()
+    ])
 });
 </script>

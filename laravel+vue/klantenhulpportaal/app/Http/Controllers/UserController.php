@@ -59,6 +59,10 @@ class UserController extends Controller
         return UserResource::collection($users);
     }
 
+    function show(User $user) {
+        return new UserResource($user);
+    }
+
     function requestPasswordResetLink(PasswordResetLinkRequest $request)
     {
         $status = Password::sendResetLink($request->validated());

@@ -29,10 +29,8 @@
                     <td>{{ user.phone_number }}</td>
                     <td>
                         <div class="flex gap-2">
-                            <button
-                                @click="router.push({name: 'users.edit', params: { id: user.id } })">Edit</button>
-                            <button class="rounded border border-gray-300 bg-gray-100 px-3 py-1 hover:bg-gray-200"
-                                @click="userStore.actions.delete(user.id)">Verwijderen</button>
+                            <button @click="router.push({name: 'users.edit', params: { id: user.id } })">Edit</button>
+                            <button @click="userStore.actions.delete(user.id)">Verwijderen</button>
                         </div>
                     </td>
                 </tr>
