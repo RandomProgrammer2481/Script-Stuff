@@ -5,7 +5,6 @@ namespace App\Http\Controllers;
 use App\Http\Requests\LoginRequest;
 use App\Models\User;
 use Illuminate\Auth\Events\Verified;
-use Illuminate\Foundation\Auth\EmailVerificationRequest;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 
@@ -46,7 +45,7 @@ class AuthController extends Controller
             }
         }
 
-    public function verifyEmail(Request $request, int $id, string $hash) {
+    public function verifyEmail(int $id, string $hash) {
         $user = User::findOrFail($id);
         
         if (! hash_equals(sha1($user->getEmailForVerification()), $hash) ) {

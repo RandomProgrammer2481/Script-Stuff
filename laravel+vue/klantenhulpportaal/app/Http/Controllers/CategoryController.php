@@ -5,14 +5,11 @@ namespace App\Http\Controllers;
 use App\Http\Requests\StoreCategoryRequest;
 use App\Http\Resources\CategoryResource;
 use App\Models\Category;
-use Illuminate\Http\Request;
 
 class CategoryController extends Controller
 {
     public function index() {
-        $categories = Category::query()->orderby('title')->get();
-
-        return CategoryResource::collection($categories);
+        return CategoryResource::collection(Category::all());
     }
 
     public function store(StoreCategoryRequest $request) {
@@ -30,6 +27,6 @@ class CategoryController extends Controller
     public function destroy(Category $category) {
         $category->tickets()->detach();
         $category->delete();
-        return response()->json(['message' => "Succesfully deleted"]);
+        return response()->noContent();
     }
 }

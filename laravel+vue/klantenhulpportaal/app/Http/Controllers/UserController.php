@@ -7,14 +7,10 @@ use App\Http\Requests\ResetPasswordRequest;
 use App\Http\Requests\StoreUserRequest;
 use App\Http\Requests\UpdateUserRequest;
 use App\Http\Resources\UserResource;
-use App\Models\Note;
-use App\Models\Reaction;
-use App\Models\Ticket;
 use App\Models\User;
 use Illuminate\Auth\Events\PasswordReset;
 use Illuminate\Auth\Events\Registered;
 use Illuminate\Support\Facades\Auth;
-use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Password;
 use Illuminate\Validation\ValidationException;
@@ -24,8 +20,6 @@ class UserController extends Controller
     
     function index() {
         $users = User::query()
-            ->orderByDesc('created_at')
-            ->orderBy('first_name')
             ->get();
 
         return UserResource::collection($users);
@@ -41,6 +35,7 @@ class UserController extends Controller
         event(new Registered($user));
 
         Auth::login($user);
+
         return new UserResource($user);
     }
 
@@ -59,8 +54,6 @@ class UserController extends Controller
     function getAdmins() {
         $users = User::query()
             ->where('is_admin', true)
-            ->orderByDesc('created_at')
-            ->orderBy('first_name')
             ->get();
 
         return UserResource::collection($users);

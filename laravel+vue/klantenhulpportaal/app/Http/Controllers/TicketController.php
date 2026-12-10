@@ -50,24 +50,32 @@ class TicketController extends Controller
     }
 
     public function assign(Request $request, Ticket $ticket){
-        $ticket->update(['assignee_id' => $request[0]]);
+        $validated = $request->validate([
+            'assignee_id' => 'number|required|exists:users,id'
+        ]);
+
+        $ticket->update($validated);
 
         return new TicketResource($ticket->fresh(['assignee_id']));
     }
 
     public function updateStatus(Request $request, Ticket $ticket){
-        $ticket->update(['status_id' => $request[0]]);
+        $validated = $request->validate([
+            'status_id' => 'number|required|exists:statuses,id'
+        ]);
+
+        $ticket->update($validated);
 
         return new TicketResource($ticket->fresh(['status_id']));
     }
 
 
-    public function show(Request $request, Ticket $ticket) {
+    public function show(Ticket $ticket) {
         return new TicketResource($ticket);
     }
 
     public function destroy(Ticket $ticket) {
         $ticket->delete();
-        return response()->json(['message' => "Succesfully deleted"]);
+        return response()->noContent();
     }
 }

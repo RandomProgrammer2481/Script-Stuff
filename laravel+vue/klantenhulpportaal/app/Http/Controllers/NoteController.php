@@ -13,8 +13,6 @@ class NoteController extends Controller
     public function indexByTicket(Ticket $ticket) {
         $notes = Note::query()
             ->where('ticket_id', $ticket->id)
-            ->orderByDesc('created_at')
-            ->orderBy('body')
             ->get();
         
         return NoteResource::collection($notes);
@@ -38,7 +36,7 @@ class NoteController extends Controller
 
     public function destroy(Note $note) {
         $note->delete();
-        return response()->json(['message' => "Succesfully deleted"]);
+        return response()->noContent();
     }
 
 }
