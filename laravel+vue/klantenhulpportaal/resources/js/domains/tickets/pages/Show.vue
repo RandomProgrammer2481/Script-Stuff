@@ -123,8 +123,6 @@ const selectedStatusId = ref<number | null>(null)
 const handleAssigneeUpdate = async () => {
     if (selectedAdminId.value === null) return;
     await ticketStore.actions.assign(ticket_id, selectedAdminId.value);
-    await ticketStore.actions.fetchAll(); 
-    
 };
 
 const handleStatusUpdate = async () => {

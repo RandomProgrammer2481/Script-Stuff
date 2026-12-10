@@ -16,8 +16,6 @@ class TicketController extends Controller
 
         $tickets = Ticket::query()
             ->when(! $user->is_admin, fn ($query) => $query->where('creator_id', $user->id))
-            ->orderByDesc('created_at')
-            ->orderBy('title')
             ->get();
 
         return TicketResource::collection($tickets);
@@ -31,8 +29,11 @@ class TicketController extends Controller
             'assignee_id' => null,
             'status_id' => 1,
         ]);
+
         $ticket = Ticket::create($arguments);
+
         $ticket->categories()->sync($validated->only('categories')['categories']);
+        
         return new TicketResource($ticket);
     }
 
@@ -45,19 +46,19 @@ class TicketController extends Controller
             $ticket->categories()->sync($validated->input('categories'));
         }
 
-        return new TicketResource($ticket->fresh([ 'categories', 'assignee', 'status']));
+        return new TicketResource($ticket->fresh([ 'category_ids', 'assignee_id', 'status_id']));
     }
 
     public function assign(Request $request, Ticket $ticket){
         $ticket->update(['assignee_id' => $request[0]]);
 
-        return new TicketResource($ticket->fresh(['assignee']));
+        return new TicketResource($ticket->fresh(['assignee_id']));
     }
 
     public function updateStatus(Request $request, Ticket $ticket){
         $ticket->update(['status_id' => $request[0]]);
 
-        return new TicketResource($ticket->fresh(['status']));
+        return new TicketResource($ticket->fresh(['status_id']));
     }
 
 
