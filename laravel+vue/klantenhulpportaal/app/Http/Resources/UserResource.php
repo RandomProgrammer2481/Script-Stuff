@@ -21,9 +21,9 @@ class UserResource extends JsonResource
             'email' => $this->email,
             'phone_number' => $this->phone_number,
             'is_admin' => $this->is_admin,
-            'created_at' => $this->created_at->format('d/m/Y H:i'),
-            'updated_at' => $this->updated_at->format('d/m/Y H:i'),
-            'email_verified_at' => $this->email_verified_at !== null? $this->email_verified_at->format('d/m/Y H:i') : null,
+            'created_at' => $this->created_at,
+            'updated_at' => $this->updated_at,
+            'email_verified_at' => $this->email_verified_at !== null? $this->email_verified_at : null,
         ];
     }
 }

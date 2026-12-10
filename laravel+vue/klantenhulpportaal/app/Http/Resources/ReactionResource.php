@@ -17,10 +17,10 @@ class ReactionResource extends JsonResource
         return [
             'id' => $this->id,
             'body' => $this->body,
-            'user' => new UserResource($this->user),
-            'ticket' => new TicketResource($this->ticket),
-            'created_at' => $this->created_at->format('d/m/Y H:i'),
-            'updated_at' => $this->updated_at->format('d/m/Y H:i'),
+            'user_id' => $this->user_id,
+            'ticket_id' => $this->ticket_id,
+            'created_at' => $this->created_at,
+            'updated_at' => $this->updated_at,
         ];
     }
 }

@@ -19,12 +19,12 @@ class TicketResource extends JsonResource
             'id' => $this->id,
             'title' => $this->title,
             'body' => $this->body,
-            'created_at' => $this->created_at->format('d/m/Y H:i'),
-            'updated_at' => $this->updated_at->format('d/m/Y H:i'),
-            'categories' => CategoryResource::collection($this->categories),
-            'creator' => new UserResource($this->creator),
-            'assignee' => new UserResource($this->assignee),
-            'status' => new StatusResource($this->status),
+            'created_at' => $this->created_at,
+            'updated_at' => $this->updated_at,
+            'category_ids' => $this->categories->pluck('categories.id'),
+            'creator_id' => $this->creator_id,
+            'assignee' => $this->assignee_id,
+            'status' => $this->status_id,
         ];
     }
 }
