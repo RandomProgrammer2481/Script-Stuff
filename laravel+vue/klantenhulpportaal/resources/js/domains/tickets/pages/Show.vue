@@ -18,7 +18,7 @@
         <!-- Details sidebar -->
         <div class="space-y-4 self-start rounded border border-gray-300 bg-white p-4 shadow-sm lg:col-start-3 lg:row-span-2 lg:row-start-1">
             <div class="space-y-1">
-                <p class="text-xs font-medium uppercase text-gray-500">Status</p>
+                <p class="detailTitle">Status</p>
                 <select v-if="isAdmin" v-model="selectedStatusId" @change="handleStatusUpdate"
                     class="w-full rounded border border-gray-300 bg-white px-2 py-1 focus:border-gray-500 focus:outline-none">
                     <option v-for="status in statuses" :key="status.id" :value="status.id">
@@ -29,7 +29,7 @@
             </div>
 
             <div v-if="isAdmin" class="space-y-1">
-                <p class="text-xs font-medium uppercase text-gray-500">Toegewezen aan</p>
+                <p class="detailTitle">Toegewezen aan</p>
                 <p v-if="ticket.assignee">Deze ticket is toegewezen aan {{ ticket.assignee?.first_name.concat(" ", ticket.assignee?.last_name)}}</p>
                 <form v-else @submit.prevent="handleAssigneeUpdate" class="space-y-2">
                     <label class="block">Wijs dit ticket toe aan </label>
@@ -44,7 +44,7 @@
             </div>
 
             <div class="space-y-1 border-t border-gray-300 pt-4">
-                <p class="text-xs font-medium uppercase text-gray-500">Categorieën</p>
+                <p class="detailTitle">Categorieën</p>
                 <div class="flex flex-wrap gap-1">
                     <span v-for="category in ticket.categories" :key="category.id"
                         class="rounded border border-gray-300 bg-gray-100 px-2 py-0.5 text-xs">{{ category.title }}</span>
@@ -52,17 +52,17 @@
             </div>
 
             <div class="space-y-1">
-                <p class="text-xs font-medium uppercase text-gray-500">Aangemaakt door</p>
+                <p class="detailTitle">Aangemaakt door</p>
                 <p>{{ ticket.creator?.first_name ?? 'Verwijderd'}}</p>
             </div>
 
             <div class="space-y-1">
-                <p class="text-xs font-medium uppercase text-gray-500">Aangemaakt op</p>
+                <p class="detailTitle">Aangemaakt op</p>
                 <p>{{ ticket.created_at }}</p>
             </div>
 
             <div class="space-y-1">
-                <p class="text-xs font-medium uppercase text-gray-500">Laatste update op</p>
+                <p class="detailTitle">Laatste update op</p>
                 <p>{{ ticket.updated_at }}</p>
             </div>
         </div>
@@ -123,6 +123,7 @@ const selectedStatusId = ref<number | null>(null)
 const handleAssigneeUpdate = async () => {
     if (selectedAdminId.value === null) return;
     await ticketStore.actions.assign(ticket_id, selectedAdminId.value);
+    
 };
 
 const handleStatusUpdate = async () => {

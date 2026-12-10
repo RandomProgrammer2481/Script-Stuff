@@ -3,33 +3,33 @@
 
         <!-- Header -->
         <div class="flex items-center justify-between">
-            <h1 class="text-xl font-bold text-gray-800">
+            <h1>
                 Alle Gebruikers
             </h1>
         </div>
 
-        <table class="w-full border-collapse border border-gray-300 bg-white text-left text-sm">
+        <table>
             <thead class="bg-gray-100">
                 <tr>
-                    <th class="border border-gray-300 px-4 py-2">Voornaam</th>
-                    <th class="border border-gray-300 px-4 py-2">Achternaam</th>
-                    <th class="border border-gray-300 px-4 py-2">Email</th>
-                    <th class="border border-gray-300 px-4 py-2">Rol</th>
-                    <th class="border border-gray-300 px-4 py-2">Telefoonnummer</th>
-                    <th class="border border-gray-300 px-4 py-2">Acties</th>
+                    <th>Voornaam</th>
+                    <th>Achternaam</th>
+                    <th>Email</th>
+                    <th>Rol</th>
+                    <th>Telefoonnummer</th>
+                    <th>Acties</th>
                 </tr>
             </thead>
             <tbody>
-                <tr v-for="user in users" :key="user.id" class="hover:bg-gray-50">
+                <tr v-for="user in users" :key="user.id" class="clickableRow">
 
-                    <td class="border border-gray-300 px-4 py-2">{{ user.first_name }}</td>
-                    <td class="border border-gray-300 px-4 py-2">{{ user.last_name }}</td>
-                    <td class="border border-gray-300 px-4 py-2">{{ user.email }}</td>
-                    <td class="border border-gray-300 px-4 py-2">{{ user.is_admin? "Admin": "Gebruiker" }}</td>
-                    <td class="border border-gray-300 px-4 py-2">{{ user.phone_number }}</td>
-                    <td class="border border-gray-300 px-4 py-2">
+                    <td>{{ user.first_name }}</td>
+                    <td>{{ user.last_name }}</td>
+                    <td>{{ user.email }}</td>
+                    <td>{{ user.is_admin? "Admin": "Gebruiker" }}</td>
+                    <td>{{ user.phone_number }}</td>
+                    <td>
                         <div class="flex gap-2">
-                            <button class="rounded border border-gray-300 bg-gray-100 px-3 py-1 hover:bg-gray-200"
+                            <button
                                 @click="router.push({name: 'users.edit', params: { id: user.id } })">Edit</button>
                             <button class="rounded border border-gray-300 bg-gray-100 px-3 py-1 hover:bg-gray-200"
                                 @click="userStore.actions.delete(user.id)">Verwijderen</button>

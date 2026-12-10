@@ -21,10 +21,10 @@ class TicketResource extends JsonResource
             'body' => $this->body,
             'created_at' => $this->created_at,
             'updated_at' => $this->updated_at,
-            'category_ids' => $this->categories->pluck('categories.id'),
+            'category_ids' => $this->categories->pluck('id'),
             'creator_id' => $this->creator_id,
-            'assignee' => $this->assignee_id,
-            'status' => $this->status_id,
+            'assignee_id' => $this->assignee_id,
+            'status_id' => $this->status_id,
         ];
     }
 }

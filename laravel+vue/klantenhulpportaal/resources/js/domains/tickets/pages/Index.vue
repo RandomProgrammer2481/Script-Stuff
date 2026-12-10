@@ -3,7 +3,7 @@
 
         <!-- Header -->
         <div class="flex items-center justify-between">
-            <h1 class="text-xl font-bold text-gray-800">
+            <h1>
                 Alle Tickets
             </h1>
 
@@ -19,18 +19,17 @@
 
         <!-- Table -->
         <div class="overflow-x-auto">
-            <table class="w-full border-collapse border border-gray-300 bg-white text-left text-sm">
-
+            <table>
                 <thead class="bg-gray-100">
                     <tr>
-                        <th class="border border-gray-300 px-4 py-3">ID</th>
-                        <th class="border border-gray-300 px-4 py-3">Titel</th>
-                        <th class="border border-gray-300 px-4 py-3">Categorieën</th>
-                        <th class="border border-gray-300 px-4 py-3">Status</th>
-                        <th class="border border-gray-300 px-4 py-3">Aangemaakt door</th>
-                        <th class="border border-gray-300 px-4 py-3">Aangemaakt op</th>
-                        <th class="border border-gray-300 px-4 py-3">Laatste update op</th>
-                        <th class="border border-gray-300 px-4 py-3">Toegewezen aan</th>
+                        <th>ID</th>
+                        <th>Titel</th>
+                        <th>Categorieën</th>
+                        <th>Status</th>
+                        <th>Aangemaakt door</th>
+                        <th>Aangemaakt op</th>
+                        <th>Laatste update op</th>
+                        <th>Toegewezen aan</th>
                     </tr>
                 </thead>
 
@@ -42,57 +41,45 @@
                             name: 'tickets.show',
                             params: { id: ticket.id }
                         })"
-                        class="cursor-pointer hover:bg-gray-50"
+                        class="clickableRow"
                     >
-                        <td class="border border-gray-300 px-4 py-2">
-                            {{ ticket.id }}
-                        </td>
+                        <td>{{ ticket.id }} </td>
 
-                        <td class="border border-gray-300 px-4 py-2">
-                            {{ ticket.title }}
-                        </td>
-
-                        <td class="border border-gray-300 px-4 py-2">
-                            <p v-for="category in ticket.categories" :key="category.id">
-                                {{ category.title }}
+                        <td>{{ ticket.title }}</td>
+                        
+                        <td>
+                            <p v-for="category_id in ticket.category_ids" :key="category_id">
+                                {{ category(category_id)?.title }}
                             </p>
                         </td>
 
-                        <td class="border border-gray-300 px-4 py-2">
-                            {{ ticket.status?.title }}
+                        <td>{{ status(ticket.status_id)?.title}}</td>
+
+                        <td>
+                            {{ user(ticket.creator_id)?.first_name ?? 'Verwijderd'}}
+                            {{ user(ticket.creator_id)?.last_name ?? ''}}
                         </td>
 
-                        <td class="border border-gray-300 px-4 py-2">
-                            {{ ticket.creator?.first_name ?? 'Verwijderd'}}
-                            {{ ticket.creator?.last_name ?? ''}}
-                        </td>
+                        <td>{{ ticket.created_at }}</td>
 
-                        <td class="border border-gray-300 px-4 py-2">
-                            {{ ticket.created_at }}
-                        </td>
+                        <td>{{ ticket.updated_at }}</td>
 
-                        <td class="border border-gray-300 px-4 py-2">
-                            {{ ticket.updated_at }}
-                        </td>
-
-                        <td class="border border-gray-300 px-4 py-2">
-                            {{ ticket.assignee?.first_name ?? 'N/a' }}
-                            {{ ticket.assignee?.last_name ?? '' }}
+                        <td>
+                            {{ ticket.assignee_id? user(ticket.assignee_id)?.first_name : 'Verwijderd'}}
+                            {{ ticket.assignee_id? user(ticket.assignee_id)?.last_name : ''}}
                         </td>
 
                     </tr>
 
                     <!-- Empty state -->
-                    <tr v-if="tickets < 1">
+                    <tr v-if="!tickets">
                         <td colspan="8" class="border border-gray-300 px-4 py-8 text-center text-gray-500">
                             Geen tickets gevonden.
                         </td>
                     </tr>
                 </tbody>
-
             </table>
         </div>
-
     </div>
 </template>
 
@@ -100,11 +87,21 @@
 import { onMounted } from 'vue';
 import { ticketStore } from '../store';
 import { useRouter } from 'vue-router';
+import { User, userStore } from '../../users/store';
+import { Category, categoryStore } from '../../categories/store';
+import { Status, statusStore } from '../../statuses/store';
 
 const router = useRouter()
 const tickets = ticketStore.getters.all;
+const user = (id:number): User => userStore.getters.getById(id).value
+const status = (id:number): Status => statusStore.getters.getById(id).value 
+const category = (id:number): Category => categoryStore.getters.getById(id).value
+
 
 onMounted(async() => {
     await ticketStore.actions.fetchAll()
+    await userStore.actions.fetchAll()
+    await categoryStore.actions.fetchAll()
+    await statusStore.actions.fetchAll()
 });
 </script>

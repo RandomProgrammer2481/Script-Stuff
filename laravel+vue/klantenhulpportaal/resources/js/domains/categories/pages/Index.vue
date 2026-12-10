@@ -18,19 +18,19 @@
         </div>
 
 
-    <table class="w-full border-collapse border border-gray-300 bg-white text-left text-sm">
+    <table>
         <thead class="bg-gray-100">
             <tr>
-                <th class="border border-gray-300 px-4 py-2">Id</th>
-                <th class="border border-gray-300 px-4 py-2">Titel</th>
-                <th class="border border-gray-300 px-4 py-2">Acties</th>
+                <th>Id</th>
+                <th>Titel</th>
+                <th>Acties</th>
             </tr>
         </thead>
         <tbody>
-            <tr v-for="category in categories" :key="category.id" class="hover:bg-gray-50">
-                <td class="border border-gray-300 px-4 py-2">{{ category.id }}</td>
-                <td class="border border-gray-300 px-4 py-2">{{ category.title }}</td>
-                <td class="border border-gray-300 px-4 py-2">
+            <tr v-for="category in categories" :key="category.id" class="clickableRow">
+                <td>{{ category.id }}</td>
+                <td>{{ category.title }}</td>
+                <td>
                     <div class="flex gap-2">
                         <button class="rounded border border-gray-300 bg-gray-100 px-3 py-1 hover:bg-gray-200"
                             @click="router.push({ name: 'categories.edit', params: { id: category.id } })">Edit</button>

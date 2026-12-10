@@ -1,19 +1,16 @@
 import { patchRequest } from "../../services/http/index.js";
 import { storeModuleFactory } from "../../services/store.ts";
-import { Category } from "../categories/store.js";
-import { Status } from "../statuses/store.js";
-import { User } from "../users/store.js";
 
 export interface Ticket {
     'id': number
     'title': string,
     'body': string,
-    'created_at'? : Date,
-    'updated_at'? : Date,
-    'categories': Array<Category>,
-    'status'? : Status,
-    'creator'? : User,
-    'assignee'? : User
+    'created_at' : Date,
+    'updated_at' : Date,
+    'category_ids': Array<number>,
+    'status_id' : number,
+    'creator_id' : number,
+    'assignee_id'? : number
 }
 
 

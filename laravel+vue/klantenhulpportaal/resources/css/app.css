@@ -7,3 +7,39 @@
     --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
         'Segoe UI Symbol', 'Noto Color Emoji';
 }
+
+@layer base {
+    .detailTitle {
+        @apply text-xs font-medium uppercase text-gray-500;
+    }
+
+    .clickableRow {
+        @apply cursor-pointer hover:bg-gray-200;
+    }
+
+    h1 {
+        @apply text-xl font-bold text-gray-800;
+    }
+
+    th {
+        @apply border border-gray-300 px-4 py-3;
+    }
+
+    td {
+        @apply border border-gray-300 px-4 py-2;
+    }
+
+    table {
+        @apply w-full border-collapse border border-gray-300 bg-white text-left text-sm;
+    }
+
+    button {
+        @apply rounded border border-gray-300 bg-gray-100 px-3 py-1 hover:bg-gray-200;
+    }
+
+    nav {
+        @apply flex items-center gap-4 border-b border-gray-300 bg-white px-4 py-3 text-sm
+              [&>a]:text-gray-500 [&>a:hover]:text-gray-900
+              [&>a.router-link-exact-active]:font-medium [&>a.router-link-exact-active]:text-gray-900;
+    }
+}

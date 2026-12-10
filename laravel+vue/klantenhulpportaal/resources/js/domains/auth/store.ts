@@ -28,19 +28,9 @@ async function fetchUser() {
 
 async function logout() {
     await postRequest('/auth/logout', '');
-}
-
-function reset() {
-    clearStores()
     user.value = null;
-}
-
-// clear the stores on logout
-function clearStores() {
-    ticketStore.setters.clearAll()
-    categoryStore.setters.clearAll()
-    reactionStore.setters.clearAll()
-    statusStore.setters.clearAll()
+    // clears the store
+    window.location.reload
 }
 
 export function auth() {
@@ -51,6 +41,5 @@ export function auth() {
         userId,
         logout,
         fetchUser,
-        reset,
     }    
 }
