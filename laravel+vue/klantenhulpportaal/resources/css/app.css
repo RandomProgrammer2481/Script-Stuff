@@ -17,6 +17,10 @@
         @apply cursor-pointer hover:bg-gray-200;
     }
 
+    .categoryBadge {
+        @apply rounded border border-gray-300 bg-gray-100 px-2 py-0.5 text-xs
+    }
+
     h1 {
         @apply text-xl font-bold text-gray-800;
     }
