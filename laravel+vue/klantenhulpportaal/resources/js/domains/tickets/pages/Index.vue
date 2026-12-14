@@ -7,7 +7,7 @@
                 Alle Tickets
             </h1>
 
-            <button class="newResourceButton" @click="router.push({ name: 'categories.create' })">
+            <button class="newResourceButton" @click="router.push({ name: 'tickets.create' })">
                 Nieuwe Ticket +
             </button>
         </div>
@@ -59,9 +59,8 @@
                             {{ ticket.assignee_id? getUser(ticket.assignee_id)?.first_name : 'Verwijderd'}}
                             {{ ticket.assignee_id? getUser(ticket.assignee_id)?.last_name : ''}}
                         </td>
-
                     </tr>
-
+                    
                     <!-- Empty state -->
                     <tr v-if="!tickets">
                         <td colspan="8">
@@ -78,7 +77,7 @@
 import { onMounted } from 'vue';
 import { ticketStore } from '../store';
 import { useRouter } from 'vue-router';
-import { getUser, User, userStore } from '../../users/store';
+import { getUser, userStore } from '../../users/store';
 import { Category, categoryStore } from '../../categories/store';
 import { Status, statusStore } from '../../statuses/store';
 import { formatDate } from '../../../shared/store/store';
@@ -89,9 +88,12 @@ const status = (id:number): Status => statusStore.getters.getById(id).value
 const category = (id:number): Category => categoryStore.getters.getById(id).value
 
 onMounted(async() => {
-    await ticketStore.actions.fetchAll()
-    await userStore.actions.fetchAll()
-    await categoryStore.actions.fetchAll()
-    await statusStore.actions.fetchAll()
+    await Promise.allSettled([
+        ticketStore.actions.fetchAll(),
+        userStore.actions.fetchAll(),
+        categoryStore.actions.fetchAll(),
+        statusStore.actions.fetchAll(),
+    ])
+
 });
 </script>

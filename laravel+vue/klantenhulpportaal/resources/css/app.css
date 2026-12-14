@@ -8,62 +8,211 @@
         'Segoe UI Symbol', 'Noto Color Emoji';
 }
 
+/* ------------------------------------------------------------------
+   Reusable utilities (usable with @apply AND as class="...")
+   ------------------------------------------------------------------ */
+
+@utility inputs {
+    @apply w-full rounded border border-gray-300 bg-white px-3 py-2 text-sm focus:border-gray-500 focus:outline-none;
+}
+
+@utility btn {
+    @apply cursor-pointer rounded border border-gray-300 bg-gray-100 px-3 py-1 text-sm transition hover:bg-gray-200
+           disabled:cursor-not-allowed disabled:opacity-50;
+}
+
+/* ------------------------------------------------------------------
+   Base: bare element defaults (lowest priority, inline utilities win)
+   ------------------------------------------------------------------ */
+
 @layer base {
-    .detailTitle {
-        @apply text-xs font-medium uppercase text-gray-500;
-    }
-
-    .clickableRow {
-        @apply cursor-pointer hover:bg-gray-200;
-    }
-
-    .categoryBadge {
-        @apply rounded border border-gray-300 bg-gray-100 px-2 py-0.5 text-xs;
-    }
-
-    .newResourceButton {
-        @apply rounded border border-orange-400 bg-orange-300 px-4 py-2 text-sm font-medium text-gray-800 hover:bg-orange-200 transition;
-    }
-
-    .tab {
-        @apply cursor-pointer border-b-2 border-transparent pb-2 font-medium text-gray-500 hover:text-gray-900;
-    }
-
-    .card{
-        @apply space-y-2 rounded border border-gray-300 bg-white p-4 text-sm shadow-sm;
-    }
-
+    /* Typography */
     h1 {
         @apply text-xl font-bold text-gray-800;
     }
 
+    h2 {
+        @apply text-lg font-semibold text-gray-800;
+    }
+
+    h3 {
+        @apply text-base font-semibold text-gray-800;
+    }
+
+    a {
+        @apply text-gray-700 underline-offset-2 hover:text-gray-900 hover:underline;
+    }
+
+    hr {
+        @apply border-gray-300;
+    }
+
+    label {
+        @apply mb-1 block text-sm font-medium text-gray-700;
+    }
+
+    /* Tables */
+    table {
+        @apply w-full border-collapse border border-gray-300 bg-white text-left text-sm;
+    }
+
     th {
-        @apply border border-gray-300 px-4 py-3;
+        @apply border border-gray-300 bg-gray-50 px-4 py-3 font-medium;
     }
 
     td {
         @apply border border-gray-300 px-4 py-2;
     }
 
-    table {
-        @apply w-full border-collapse border border-gray-300 bg-white text-left text-sm;
-    }
-
-    button {
-        @apply rounded border border-gray-300 bg-gray-100 px-3 py-1 hover:bg-gray-200;
-    }
-
-    nav {
-        @apply flex items-center gap-4 border-b border-gray-300 bg-white px-4 py-3 text-sm
-              [&>a]:text-gray-500 [&>a:hover]:text-gray-900
-              [&>a.router-link-exact-active]:font-medium [&>a.router-link-exact-active]:text-gray-900;
-    }
-
+    /* Form controls */
+    input:not([type='checkbox']):not([type='radio']):not([type='submit']):not([type='button']),
+    textarea,
     select {
-        @apply w-full rounded border border-gray-300 bg-white px-2 py-1 focus:border-gray-500 focus:outline-none;
+        @apply inputs;
+    }
+
+    input[type='checkbox'],
+    input[type='radio'] {
+        @apply size-4 cursor-pointer accent-orange-400;
     }
 
     textarea {
-        @apply w-full rounded border border-gray-300 px-3 py-2 focus:border-gray-500 focus:outline-none;
+        @apply min-h-24;
+    }
+
+    ::placeholder {
+        @apply text-gray-400;
+    }
+
+    button,
+    input[type='submit'],
+    input[type='button'] {
+        @apply btn;
+    }
+
+    /* Navigation */
+    nav {
+        @apply flex items-center gap-4 border-b border-gray-300 bg-white px-4 py-3 text-sm
+              [&>a]:text-gray-500 [&>a]:no-underline [&>a:hover]:text-gray-900
+              [&>a.router-link-exact-active]:font-medium [&>a.router-link-exact-active]:text-gray-900;
+    }
+}
+
+/* ------------------------------------------------------------------
+   Components: semantic classes for repeated patterns
+   (camelCase kept to match your existing naming)
+   ------------------------------------------------------------------ */
+
+@layer components {
+    /* Layout */
+    .page {
+        @apply mx-auto max-w-5xl space-y-6 p-6;
+    }
+
+    .pageHeader {
+        @apply flex items-center justify-between gap-4;
+    }
+
+    .toolbar {
+        @apply flex flex-wrap items-center gap-2;
+    }
+
+    .card {
+        @apply space-y-2 rounded border border-gray-300 bg-white p-4 text-sm shadow-sm;
+    }
+
+    /* Forms */
+    .formGroup {
+        @apply space-y-1;
+    }
+
+    .formActions {
+        @apply flex items-center justify-end gap-2 pt-2;
+    }
+
+    .fieldError {
+        @apply mt-1 text-xs text-red-600;
+    }
+
+    .hint {
+        @apply text-xs text-gray-500;
+    }
+
+    /* Buttons (add on top of the default button style) */
+    .newResourceButton {
+        @apply rounded border border-orange-400 bg-orange-300 px-4 py-2 text-sm font-medium text-gray-800 transition hover:bg-orange-200;
+    }
+
+    .dangerButton {
+        @apply border-red-300 bg-red-50 text-red-700 hover:bg-red-100;
+    }
+
+    .linkButton {
+        @apply border-transparent bg-transparent px-0 py-0 text-gray-600 underline hover:bg-transparent hover:text-gray-900;
+    }
+
+    /* Tables and lists */
+    .clickableRow {
+        @apply cursor-pointer hover:bg-gray-200;
+    }
+
+    .emptyState {
+        @apply py-10 text-center text-sm text-gray-500;
+    }
+
+    /* Detail views */
+    .detailTitle {
+        @apply text-xs font-medium uppercase text-gray-500;
+    }
+
+    .detailValue {
+        @apply text-sm text-gray-900;
+    }
+
+    .detailGrid {
+        @apply grid grid-cols-1 gap-4 sm:grid-cols-2;
+    }
+
+    /* Badges */
+    .categoryBadge {
+        @apply rounded border border-gray-300 bg-gray-100 px-2 py-0.5 text-xs;
+    }
+
+    .badgeSuccess {
+        @apply rounded border border-green-300 bg-green-100 px-2 py-0.5 text-xs text-green-800;
+    }
+
+    .badgeWarning {
+        @apply rounded border border-yellow-300 bg-yellow-100 px-2 py-0.5 text-xs text-yellow-800;
+    }
+
+    .badgeDanger {
+        @apply rounded border border-red-300 bg-red-100 px-2 py-0.5 text-xs text-red-800;
+    }
+
+    /* Alerts */
+    .alert {
+        @apply rounded border px-4 py-3 text-sm;
+    }
+
+    .alertSuccess {
+        @apply border-green-300 bg-green-50 text-green-800;
+    }
+
+    .alertError {
+        @apply border-red-300 bg-red-50 text-red-800;
+    }
+
+    /* Tabs */
+    .tabs {
+        @apply flex gap-6 border-b border-gray-300;
+    }
+
+    .tab {
+        @apply cursor-pointer border-b-2 border-transparent pb-2 font-medium text-gray-500 hover:text-gray-900;
+    }
+
+    .tabActive {
+        @apply border-orange-400 text-gray-900;
     }
 }

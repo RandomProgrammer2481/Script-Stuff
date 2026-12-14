@@ -5,7 +5,7 @@
             <p>Om in te loggen op deze website dient u zich te verifiëren</p>
             <p>Check alstublieft uw email om zich te verifiëren</p>
             <p>Als u geen email otvangen heeft kunt u die verzenden door op de knop hieronder te klikken</p>
-            <button class="mt-2 rounded border border-gray-300 bg-white px-4 py-2 hover:bg-gray-100" @click="postRequest('/email/verification-notification', '')">Verzend email</button>
+            <button  @click="postRequest('/email/verification-notification', '')">Verzend email</button>
         </div>
     </div>
 </template>

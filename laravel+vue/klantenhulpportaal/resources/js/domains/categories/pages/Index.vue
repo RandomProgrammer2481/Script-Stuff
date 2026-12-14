@@ -27,8 +27,12 @@
                 <td>{{ category.title }}</td>
                 <td>
                     <div class="flex gap-2">
-                        <button @click="router.push({ name: 'categories.edit', params: { id: category.id } })">Edit</button>
-                        <button @click="categoryStore.actions.delete(category.id)">Verwijderen</button>
+                        <button @click="router.push({ name: 'categories.edit', params: { id: category.id } })">
+                            Edit
+                        </button>
+                        <button @click="categoryStore.actions.delete(category.id)">
+                            Verwijderen
+                        </button>
                     </div>
                 </td>
             </tr>
