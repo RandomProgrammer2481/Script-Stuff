@@ -1,15 +1,13 @@
 import { computed } from "vue";
 import { getRequest, postRequest } from "../../services/http/index.js";
 import { storeModuleFactory } from "../../services/store.ts";
-import { Ticket } from "../tickets/store.js";
-import { User } from "../users/store.js";
 
 
 export interface Note {
     'id': number,
     'body': string,
-    'user': User,
-    'ticket': Ticket,
+    'user_id': number,
+    'ticket_id': number,
     'created_at': Date,
     'updated_at': Date,
 }
@@ -23,7 +21,7 @@ export const noteStore = {
 
         getByTicketId: (ticketId: number) => computed(() => 
             Object.values(baseNoteStore.getters.all.value)
-            .filter(Note => Note.ticket.id === ticketId))
+            .filter(Note => Note.ticket_id === ticketId))
     },
     actions: {
         ...baseNoteStore.actions,

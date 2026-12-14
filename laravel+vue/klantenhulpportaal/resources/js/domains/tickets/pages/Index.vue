@@ -47,8 +47,8 @@
                         <td>{{ status(ticket.status_id)?.title}}</td>
 
                         <td>
-                            {{ user(ticket.creator_id)?.first_name ?? 'Verwijderd'}}
-                            {{ user(ticket.creator_id)?.last_name ?? ''}}
+                            {{ getUser(ticket.creator_id)?.first_name ?? 'Verwijderd'}}
+                            {{ getUser(ticket.creator_id)?.last_name ?? ''}}
                         </td>
 
                         <td>{{formatDate(ticket.created_at)}}</td>
@@ -56,8 +56,8 @@
                         <td>{{formatDate(ticket.updated_at) }}</td>
 
                         <td>
-                            {{ ticket.assignee_id? user(ticket.assignee_id)?.first_name : 'Verwijderd'}}
-                            {{ ticket.assignee_id? user(ticket.assignee_id)?.last_name : ''}}
+                            {{ ticket.assignee_id? getUser(ticket.assignee_id)?.first_name : 'Verwijderd'}}
+                            {{ ticket.assignee_id? getUser(ticket.assignee_id)?.last_name : ''}}
                         </td>
 
                     </tr>
@@ -78,14 +78,13 @@
 import { onMounted } from 'vue';
 import { ticketStore } from '../store';
 import { useRouter } from 'vue-router';
-import { User, userStore } from '../../users/store';
+import { getUser, User, userStore } from '../../users/store';
 import { Category, categoryStore } from '../../categories/store';
 import { Status, statusStore } from '../../statuses/store';
 import { formatDate } from '../../../shared/store/store';
 
 const router = useRouter()
 const tickets = ticketStore.getters.all;
-const user = (id:number): User => userStore.getters.getById(id).value
 const status = (id:number): Status => statusStore.getters.getById(id).value 
 const category = (id:number): Category => categoryStore.getters.getById(id).value
 

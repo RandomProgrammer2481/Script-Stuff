@@ -16,7 +16,7 @@ export interface User {
 const baseUserStore = storeModuleFactory<User>('/users')
 
 
-export const getUser = (id:number): User | undefined => userStore.getters.getById(id).value
+export const getUser = (id:number): User => userStore.getters.getById(id).value
 
 export const userStore = {
     getters: {...baseUserStore.getters,
