@@ -10,21 +10,22 @@
                 <p v-else class="detailValue">{{ status?.title}}</p>
             </div>
 
-            <div v-if="isAdmin" class="sidebarSection">
+            <div class="sidebarSection">
                 <p class="detailTitle">Toegewezen aan</p>
                 <p v-if="ticket.assignee" class="detailValue">Deze ticket is toegewezen aan {{ticket.assignee.first_name ?? 'Verwijderd'}}</p>
-                <form v-else @submit.prevent="handleAssigneeUpdate" class="stackSm">
+                <form v-else-if="isAdmin" @submit.prevent="handleAssigneeUpdate" class="stackSm">
                     <label>Wijs dit ticket toe aan </label>
                     <select v-model="selectedAdminId">
                         <option :value="null" disabled>Select an admin</option>
-                        <option v-for="admin in admins" :key="admin.id" :value="admin.id">{{ admin.first_name}} {{admin.last_name}} </option>
+                        <option v-for="admin in admins" :key="admin.id" :value="admin.id">{{ admin.first_name }} {{admin.last_name}} </option>
                     </select>
                     <button type="submit">confirm</button>
                 </form>
+                <p v-else class="detailValue">Deze ticket is nog niet toegewezen</p>
             </div>
 
             <div class="sidebarDivider">
-                <p class="detailTitle">Categorie�n</p>
+                <p class="detailTitle">Categoriëen</p>
                 <div class="toolbar">
                     <span v-for="category in categories(ticket.category_ids)" :key="category.id"
                         class="categoryBadge">{{ category.title }}</span>
