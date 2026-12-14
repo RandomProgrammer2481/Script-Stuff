@@ -1,12 +1,13 @@
 import { computed } from "vue";
 import { storeModuleFactory } from "../../services/store.ts";
 import { getRequest, postRequest } from "../../services/http/index.js";
+import { UserSummary } from "../users/store.js";
 
 
 export interface Reaction {
     'id': number,
     'body': string,
-    'user_id': number,
+    'user': UserSummary,
     'created_at': Date,
     'updated_at': Date
     'ticket_id': number

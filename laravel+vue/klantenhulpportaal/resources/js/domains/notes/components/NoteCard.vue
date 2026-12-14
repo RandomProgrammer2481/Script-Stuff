@@ -1,7 +1,7 @@
 <template>
     <div class="card">
         <p class="font-medium text-gray-500">
-            {{ getUser(note?.user_id)?.first_name ?? 'Verwijderd'}} noteerde:
+            {{ note?.user.first_name ?? 'Verwijderd'}} noteerde:
         </p>
         
         <Form v-if="editing" :note="note" @submit="handleSubmit"></Form>
@@ -19,10 +19,10 @@
 
 
 <script setup lang="ts">
-import { onMounted, ref } from 'vue';
+import { ref } from 'vue';
 import { Note, noteStore } from '../store';
 import Form from './Form.vue';
-import { getUser, userStore } from '../../users/store';
+
 
 const props = defineProps<{ note: Note }>();
 const editing = ref(false);
@@ -35,9 +35,4 @@ const handleSubmit = async (data: Note) => {
 const handleDelete = () => {
     noteStore.actions.delete(props.note.id)
 }
-
-
-onMounted(async() => {
-    await userStore.actions.fetchById(props.note.user_id)
-})
 </script>

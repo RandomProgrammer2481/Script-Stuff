@@ -1,4 +1,4 @@
-import { createRouter, createWebHistory, RouteLocationNormalized } from 'vue-router';
+import { createRouter, createWebHistory} from 'vue-router';
 import { ticketRoutes } from '../domains/tickets/routes';
 import { authRoutes } from '../domains/auth/routes';
 import { userRoutes } from '../domains/users/routes';
@@ -21,21 +21,26 @@ export const router = createRouter({
 });
 
 router.beforeEach(async (to) => {
-    await fetchUser()
-
-    if (to.meta.public) return true
-
-    if (!isAuthenticated.value) {
-        return { name: 'auth.login' }
+    try {
+        await fetchUser()
+    } catch (e:any) {
+        console.log(e)
     }
+    finally {
+        if (to.meta.public) return true
 
-    if (!isVerified.value) {
-        return { name: 'auth.verify'}
-    }
+        if (!isAuthenticated.value) {
+            return { name: 'auth.login' }
+        }
 
-    if (to.meta.adminOnly && !isAdmin.value) {
-        return { name: 'errors.401' }
-    }
+        if (!isVerified.value) {
+            return { name: 'auth.verify'}
+        }
 
-    return true
+        if (to.meta.adminOnly && !isAdmin.value) {
+            return { name: 'errors.forbidden' }
+        }
+
+        return true
+    }   
 })

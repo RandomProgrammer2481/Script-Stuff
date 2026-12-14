@@ -1,5 +1,6 @@
 import { patchRequest } from "../../services/http/index.js";
 import { storeModuleFactory } from "../../services/store.ts";
+import { UserSummary } from "../users/store.js";
 
 export interface Ticket {
     'id': number
@@ -9,8 +10,8 @@ export interface Ticket {
     'updated_at' : Date,
     'category_ids': Array<number>,
     'status_id' : number,
-    'creator_id' : number,
-    'assignee_id'? : number
+    'creator' : UserSummary,
+    'assignee'? : UserSummary
 }
 
 

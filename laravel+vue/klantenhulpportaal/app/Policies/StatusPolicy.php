@@ -24,7 +24,7 @@ class StatusPolicy
      */
     public function viewAny(User $user): Response
     {
-        return Response::deny();
+        return Response::allow();
     }
 
 }

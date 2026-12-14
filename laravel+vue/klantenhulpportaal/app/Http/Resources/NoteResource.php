@@ -17,7 +17,7 @@ class NoteResource extends JsonResource
         return [
             'id' => $this->id,
             'body' => $this->body,
-            'user_id' => $this->user_id,
+            'user' => new UserSummaryResource($this->user),
             'ticket_id' => $this->ticket_id,
             'created_at' => $this->created_at,
             'updated_at' => $this->updated_at,

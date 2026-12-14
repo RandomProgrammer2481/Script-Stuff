@@ -47,8 +47,8 @@
                         <td>{{ status(ticket.status_id)?.title}}</td>
 
                         <td>
-                            {{ getUser(ticket.creator_id)?.first_name ?? 'Verwijderd'}}
-                            {{ getUser(ticket.creator_id)?.last_name ?? ''}}
+                            {{ ticket.creator.first_name ?? 'Verwijderd'}}
+                            {{ ticket.creator.last_name ?? ''}}
                         </td>
 
                         <td>{{formatDate(ticket.created_at)}}</td>
@@ -56,8 +56,8 @@
                         <td>{{formatDate(ticket.updated_at) }}</td>
 
                         <td>
-                            {{ ticket.assignee_id? getUser(ticket.assignee_id)?.first_name : 'Verwijderd'}}
-                            {{ ticket.assignee_id? getUser(ticket.assignee_id)?.last_name : ''}}
+                            {{ ticket.assignee?.first_name ?? 'Verwijderd'}}
+                            {{ ticket.assignee?.last_name ?? ''}}
                         </td>
                     </tr>
                     
@@ -77,11 +77,13 @@
 import { onMounted } from 'vue';
 import { ticketStore } from '../store';
 import { useRouter } from 'vue-router';
-import { getUser, userStore } from '../../users/store';
+import { userStore } from '../../users/store';
 import { Category, categoryStore } from '../../categories/store';
 import { Status, statusStore } from '../../statuses/store';
 import { formatDate } from '../../../shared/store/store';
+import { auth } from '../../auth/store';
 
+const {isAdmin} = auth()
 const router = useRouter()
 const tickets = ticketStore.getters.all;
 const status = (id:number): Status => statusStore.getters.getById(id).value 
@@ -90,10 +92,9 @@ const category = (id:number): Category => categoryStore.getters.getById(id).valu
 onMounted(async() => {
     await Promise.allSettled([
         ticketStore.actions.fetchAll(),
-        userStore.actions.fetchAll(),
+        isAdmin? userStore.actions.fetchAdmins : null,
         categoryStore.actions.fetchAll(),
         statusStore.actions.fetchAll(),
     ])
-
 });
 </script>

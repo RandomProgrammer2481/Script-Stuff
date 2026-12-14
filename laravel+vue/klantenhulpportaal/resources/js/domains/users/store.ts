@@ -13,10 +13,13 @@ export interface User {
     'is_admin': boolean,
 };
 
+export interface UserSummary {
+    'id': number,
+    'first_name': string,
+    'last_name': string,
+}
+
 const baseUserStore = storeModuleFactory<User>('/users')
-
-
-export const getUser = (id:number): User => userStore.getters.getById(id).value
 
 export const userStore = {
     getters: {...baseUserStore.getters,

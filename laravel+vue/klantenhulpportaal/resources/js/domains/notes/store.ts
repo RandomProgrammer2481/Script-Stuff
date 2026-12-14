@@ -1,12 +1,13 @@
 import { computed } from "vue";
 import { getRequest, postRequest } from "../../services/http/index.js";
 import { storeModuleFactory } from "../../services/store.ts";
+import { UserSummary } from "../users/store.js";
 
 
 export interface Note {
     'id': number,
     'body': string,
-    'user_id': number,
+    'user': UserSummary,
     'ticket_id': number,
     'created_at': Date,
     'updated_at': Date,

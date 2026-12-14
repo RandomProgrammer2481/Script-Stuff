@@ -1,7 +1,7 @@
 <template>
     <div class="card">
         <p class="font-medium text-gray-500">
-            {{ getUser(reaction?.user_id)?.first_name ?? 'Verwijderd'}} reactionerde:
+            {{ reaction?.user.first_name ?? 'Verwijderd'}} reactionerde:
         </p>
         
         <Form v-if="editing" :reaction="reaction" @submit="handleSubmit"></Form>
@@ -22,7 +22,7 @@
 import { onMounted, ref } from 'vue';
 import { Reaction, reactionStore } from '../store';
 import Form from './Form.vue';
-import { getUser, userStore } from '../../users/store';
+import { userStore } from '../../users/store';
 
 const props = defineProps<{ reaction: Reaction }>();
 const editing = ref(false);
@@ -35,8 +35,4 @@ const handleSubmit = async (data: Reaction) => {
 const handleDelete = () => {
     reactionStore.actions.delete(props.reaction.id)
 }
-
-onMounted(async() => {
-    await userStore.actions.fetchById(props.reaction.user_id)
-})
 </script>

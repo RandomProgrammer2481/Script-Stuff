@@ -12,7 +12,7 @@
 
             <div v-if="isAdmin" class="sidebarSection">
                 <p class="detailTitle">Toegewezen aan</p>
-                <p v-if="ticket.assignee_id" class="detailValue">Deze ticket is toegewezen aan {{ assignee?.first_name ?? 'Verwijderd'}}</p>
+                <p v-if="ticket.assignee" class="detailValue">Deze ticket is toegewezen aan {{ticket.assignee.first_name ?? 'Verwijderd'}}</p>
                 <form v-else @submit.prevent="handleAssigneeUpdate" class="stackSm">
                     <label>Wijs dit ticket toe aan </label>
                     <select v-model="selectedAdminId">
@@ -24,7 +24,7 @@
             </div>
 
             <div class="sidebarDivider">
-                <p class="detailTitle">Categorieën</p>
+                <p class="detailTitle">Categorieï¿½n</p>
                 <div class="toolbar">
                     <span v-for="category in categories(ticket.category_ids)" :key="category.id"
                         class="categoryBadge">{{ category.title }}</span>
@@ -33,7 +33,7 @@
 
             <div class="sidebarSection">
                 <p class="detailTitle">Aangemaakt door</p>
-                <p class="detailValue">{{ creator?.first_name ?? 'Verwijderd'}}</p>
+                <p class="detailValue">{{ ticket.creator.first_name ?? 'Verwijderd'}}</p>
             </div>
 
             <div class="sidebarSection">
@@ -52,7 +52,7 @@
 import { computed, ref, watch } from 'vue'
 import { Category, categoryStore } from '../../categories/store'
 import { Status, statusStore } from '../../statuses/store'
-import { getUser, User, userStore } from '../../users/store'
+import { userStore } from '../../users/store'
 import { ticketStore } from '../store'
 import { auth } from '../../auth/store'
 import { formatDate } from '../../../shared/store/store'
@@ -64,9 +64,9 @@ const props = defineProps<{ticket_id : number}>()
 const ticket = ticketStore.getters.getById(props.ticket_id)
 const admins = userStore.getters.getAdmins()
 const statuses = statusStore.getters.all
+
 const status = computed(() => statusStore.getters.getById(ticket.value.status_id).value)
-const creator = computed(() => userStore.getters.getById(ticket.value.creator_id).value)
-const assignee = computed(() => userStore.getters.getById(ticket.value.assignee_id ?? NaN).value)
+
 const categories = (ids: number[]): Category[] =>
     ids.map((id) => categoryStore.getters.getById(id).value)
     .filter((c): c is Category => c !== undefined)
