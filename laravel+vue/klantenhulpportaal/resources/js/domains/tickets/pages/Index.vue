@@ -7,12 +7,7 @@
                 Alle Tickets
             </h1>
 
-            <button
-                class="rounded border border-orange-400 bg-orange-300 px-4 py-2
-                       text-sm font-medium text-gray-800
-                       hover:bg-orange-200 transition"
-                @click="router.push({ name: 'tickets.create' })"
-            >
+            <button class="newResourceButton" @click="router.push({ name: 'categories.create' })">
                 Nieuwe Ticket +
             </button>
         </div>
@@ -37,14 +32,10 @@
                     <tr
                         v-for="ticket in tickets"
                         :key="ticket.id"
-                        @click="router.push({
-                            name: 'tickets.show',
-                            params: { id: ticket.id }
-                        })"
+                        @click="router.push({ name: 'tickets.show', params: { id: ticket.id }})"
                         class="clickableRow"
                     >
                         <td>{{ ticket.id }} </td>
-
                         <td>{{ ticket.title }}</td>
                         
                         <td>
@@ -60,9 +51,9 @@
                             {{ user(ticket.creator_id)?.last_name ?? ''}}
                         </td>
 
-                        <td>{{ ticket.created_at }}</td>
+                        <td>{{formatDate(ticket.created_at)}}</td>
 
-                        <td>{{ ticket.updated_at }}</td>
+                        <td>{{formatDate(ticket.updated_at) }}</td>
 
                         <td>
                             {{ ticket.assignee_id? user(ticket.assignee_id)?.first_name : 'Verwijderd'}}
@@ -73,7 +64,7 @@
 
                     <!-- Empty state -->
                     <tr v-if="!tickets">
-                        <td colspan="8" class="border border-gray-300 px-4 py-8 text-center text-gray-500">
+                        <td colspan="8">
                             Geen tickets gevonden.
                         </td>
                     </tr>
@@ -90,13 +81,13 @@ import { useRouter } from 'vue-router';
 import { User, userStore } from '../../users/store';
 import { Category, categoryStore } from '../../categories/store';
 import { Status, statusStore } from '../../statuses/store';
+import { formatDate } from '../../../shared/store/store';
 
 const router = useRouter()
 const tickets = ticketStore.getters.all;
 const user = (id:number): User => userStore.getters.getById(id).value
 const status = (id:number): Status => statusStore.getters.getById(id).value 
 const category = (id:number): Category => categoryStore.getters.getById(id).value
-
 
 onMounted(async() => {
     await ticketStore.actions.fetchAll()

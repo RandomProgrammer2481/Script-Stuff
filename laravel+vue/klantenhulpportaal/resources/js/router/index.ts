@@ -10,8 +10,6 @@ declare module 'vue-router' {
     interface RouteMeta {
         public?: boolean
         adminOnly?: boolean
-        /** Resolves the ID of the user who owns this route's resource. Admins always pass. */
-        ownerOnly?: (to: RouteLocationNormalized) => Promise<string | number | null | undefined> | string | number | null | undefined
     }
 }
 
@@ -37,16 +35,6 @@ router.beforeEach(async (to) => {
 
     if (to.meta.adminOnly && !isAdmin.value) {
         return { name: 'errors.401' }
-    }
-
-    if (to.meta.ownerOnly) {
-        if (isAdmin.value === true) return true
-
-        const ownerId  = await to.meta.ownerOnly(to)
-
-        if (ownerId == null || userId.value == null || String(ownerId) !== String(userId.value)) {
-            return { name: 'errors.401' }
-        }
     }
 
     return true

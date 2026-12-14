@@ -17,46 +17,19 @@
         <Sidebar :ticket_id="ticket_id"></Sidebar>
 
         <!-- Tabs: Reacties / Notes -->
-        <div class="flex flex-wrap gap-x-6 gap-y-4 self-start lg:col-span-2">
-            <input type="radio" name="ticket-tab" id="tab-reacties" class="peer/reacties sr-only" checked>
-            <input v-if="isAdmin" type="radio" name="ticket-tab" id="tab-notes" class="peer/notes sr-only">
-
-            <label for="tab-reacties"
-                class="cursor-pointer border-b-2 border-transparent pb-2 font-medium text-gray-500 hover:text-gray-900
-                       peer-checked/reacties:border-gray-900 peer-checked/reacties:text-gray-900">
-                Reacties
-            </label>
-            <label v-if="isAdmin" for="tab-notes"
-                class="cursor-pointer border-b-2 border-transparent pb-2 font-medium text-gray-500 hover:text-gray-900
-                       peer-checked/notes:border-gray-900 peer-checked/notes:text-gray-900">
-                Notes
-            </label>
-
-            <div class="hidden w-full space-y-4 peer-checked/reacties:block">
-                <ReactionCreate v-if="isAdmin"></ReactionCreate>
-                <ReactionIndex :ticket-id="ticket_id"></ReactionIndex>
-            </div>
-
-            <div v-if="isAdmin" class="hidden w-full space-y-4 peer-checked/notes:block">
-                <NoteCreate :ticket-id="ticket_id"></NoteCreate>
-                <NoteIndex :ticket-id="ticket_id"></NoteIndex>
-            </div>
-        </div>
+        <Tabs :ticket_id="ticket_id"></Tabs>
     </div>
 </template>
 <script setup lang="ts">
 import { useRoute, useRouter } from 'vue-router'
 import { ticketStore } from '../store'
-import { onMounted, ref, watch } from 'vue'
+import { onMounted } from 'vue'
 import { auth } from '../../auth/store'
-import { User, userStore } from '../../users/store'
-import { Status, statusStore } from '../../statuses/store'
-import NoteIndex from '../../notes/components/NoteIndex.vue'
-import NoteCreate from '../../notes/components/NoteCreate.vue'
-import ReactionIndex from '../../reactions/components/ReactionIndex.vue'
-import ReactionCreate from '../../reactions/components/ReactionCreate.vue'
-import { Category, categoryStore } from '../../categories/store'
+import { userStore } from '../../users/store'
+import { statusStore } from '../../statuses/store'
+import { categoryStore } from '../../categories/store'
 import Sidebar from '../components/Sidebar.vue'
+import Tabs from '../components/Tabs.vue'
 
 
 const {isAdmin} = auth()
@@ -69,15 +42,27 @@ const ticket = ticketStore.getters.getById(ticket_id)
 
 
 onMounted( async () => {
-    if (isAdmin.value === true) {
-        await userStore.actions.fetchAdmins()
+    try {
+        await ticketStore.actions.fetchById(ticket_id)
     }
-    await ticketStore.actions.fetchById(ticket_id)
-    await Promise.allSettled([
-        userStore.actions.fetchById(ticket.value.creator_id),
-        ticket.value.assignee_id ? userStore.actions.fetchById(ticket.value.assignee_id) : null,
-        categoryStore.actions.fetchAll(),
-        statusStore.actions.fetchAll()
-    ])
+    catch (e:any) {
+        const status = e.status ?? e.response?.status
+        if (status === 403 || status === 404) {
+            return router.replace({ name: 'errors.401' })
+        }
+
+        throw e
+    } 
+    finally {
+        await Promise.allSettled([
+            isAdmin.value === true? userStore.actions.fetchAdmins() : null,
+            userStore.actions.fetchById(ticket.value.creator_id),
+            ticket.value.assignee_id ? userStore.actions.fetchById(ticket.value.assignee_id) : null,
+            categoryStore.actions.fetchAll(),
+            statusStore.actions.fetchAll()
+        ])
+    }
+
+    
 });
 </script>

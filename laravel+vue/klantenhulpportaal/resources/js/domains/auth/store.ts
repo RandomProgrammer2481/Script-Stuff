@@ -30,7 +30,7 @@ async function logout() {
     await postRequest('/auth/logout', '');
     user.value = null;
     // clears the store
-    window.location.reload
+    window.location.reload()
 }
 
 export function auth() {

@@ -38,12 +38,12 @@
 
             <div class="space-y-1">
                 <p class="detailTitle">Aangemaakt op</p>
-                <p>{{ ticket.created_at }}</p>
+                <p>{{ formatDate(ticket.created_at) }}</p>
             </div>
 
             <div class="space-y-1">
                 <p class="detailTitle">Laatste update op</p>
-                <p>{{ ticket.updated_at }}</p>
+                <p>{{ formatDate(ticket.updated_at) }}</p>
             </div>
         </div>
 </template>
@@ -55,6 +55,7 @@ import { Status, statusStore } from '../../statuses/store'
 import { getUser, User, userStore } from '../../users/store'
 import { ticketStore } from '../store'
 import { auth } from '../../auth/store'
+import { formatDate } from '../../../shared/store/store'
 
 const {isAdmin} = auth()
 

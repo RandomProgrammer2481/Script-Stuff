@@ -9,23 +9,11 @@
 import { Ref, ref } from 'vue';
 import { useRouter } from 'vue-router';
 import { Ticket, ticketStore } from '../store.js';
-import { User } from '../../users/store.js';
 import Form from '../components/Form.vue';
-import { Status } from '../../statuses/store.js';
 
 const router = useRouter();
 
-const ticket: Ref<Ticket> = ref({
-    id: NaN,
-    title: '',
-    body: '',
-    categories: [],
-    created_at : new Date,
-    updated_at : new Date,
-    status : {} as Status,
-    creator: {} as User,
-    assignee: {} as User
-});
+const ticket: Ref = ref({})
 
 const handleSubmit = async (data: Ticket) => {
     await ticketStore.actions.create(data)

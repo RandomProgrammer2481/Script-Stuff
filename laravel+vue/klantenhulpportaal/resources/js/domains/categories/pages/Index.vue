@@ -7,12 +7,7 @@
                 Alle categorieen
             </h1>
 
-            <button
-                class="rounded border border-orange-400 bg-orange-300 px-4 py-2
-                       text-sm font-medium text-gray-800
-                       hover:bg-orange-200 transition"
-                @click="router.push({ name: 'categories.create' })"
-            >
+            <button class="newResourceButton" @click="router.push({ name: 'categories.create' })">
                 Nieuwe Categorie +
             </button>
         </div>
@@ -32,16 +27,14 @@
                 <td>{{ category.title }}</td>
                 <td>
                     <div class="flex gap-2">
-                        <button class="rounded border border-gray-300 bg-gray-100 px-3 py-1 hover:bg-gray-200"
-                            @click="router.push({ name: 'categories.edit', params: { id: category.id } })">Edit</button>
-                        <button class="rounded border border-gray-300 bg-gray-100 px-3 py-1 hover:bg-gray-200"
-                            @click="categoryStore.actions.delete(category.id)">Verwijderen</button>
+                        <button @click="router.push({ name: 'categories.edit', params: { id: category.id } })">Edit</button>
+                        <button @click="categoryStore.actions.delete(category.id)">Verwijderen</button>
                     </div>
                 </td>
             </tr>
             <!-- Empty state -->
-            <tr v-if="categories < 1">
-                <td colspan="8" class="border border-gray-300 px-4 py-8 text-center text-gray-500">
+            <tr v-if="!categories">
+                <td colspan="8">
                         Geen categorieen gevonden.
                 </td>
             </tr>
