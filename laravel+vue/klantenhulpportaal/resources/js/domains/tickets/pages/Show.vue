@@ -1,16 +1,16 @@
 <template>
-    <div v-if="ticket" class="mx-auto grid max-w-5xl gap-6 text-sm lg:grid-cols-3">
+    <div v-if="ticket" class="ticketShowLayout">
 
         <!-- Ticket -->
-        <div class="space-y-4 self-start rounded border border-gray-300 bg-white p-6 shadow-sm lg:col-span-2">
-            <div class="flex items-start">
-                <h3 class="text-2xl font-semibold">{{ ticket.title }}</h3>
-                    <div class="ml-auto">
+        <div class="ticketMainCard">
+            <div class="ticketMainHeader">
+                <h3 class="ticketTitle">{{ ticket.title }}</h3>
+                    <div class="headerActions">
                         <button @click="router.push({ name: 'tickets.edit', params: { id: ticket.id } })">Edit</button>
-                        <button @click="ticketStore.actions.delete(ticket.id)">Verwijderen</button>
+                        <button class="dangerButton" @click="ticketStore.actions.delete(ticket.id)">Verwijderen</button>
                     </div>
             </div>
-            <p class="whitespace-pre-wrap border-t border-gray-300 pt-4">{{ ticket.body }}</p>
+            <p class="ticketBody">{{ ticket.body }}</p>
         </div>
 
         <!-- Details sidebar -->

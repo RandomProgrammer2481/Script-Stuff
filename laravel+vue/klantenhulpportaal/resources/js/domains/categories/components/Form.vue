@@ -1,13 +1,11 @@
 <template>
-    <form @submit.prevent="handleSubmit"
-        class="w-full space-y-4 rounded border border-gray-300 bg-white p-6 text-sm shadow-sm">
-        <div class="space-y-1">
-            <label class="block font-medium">Titel:</label>
-            <input v-model="form.title" type="text" required
-                class="w-full rounded border border-gray-300 px-3 py-2 focus:border-gray-500 focus:outline-none" />
+    <form @submit.prevent="handleSubmit" class="formCard">
+        <div class="formGroup">
+            <label>Titel:</label>
+            <input v-model="form.title" type="text" required />
         </div>
 
-        <div class="flex justify-end">
+        <div class="formActions">
             <button type="submit">
                 Opslaan
             </button>

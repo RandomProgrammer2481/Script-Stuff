@@ -1,5 +1,5 @@
 <template>
-    <div class="space-y-2 rounded border border-gray-300 bg-white p-4 text-sm shadow-sm">
+    <div class="panelCard">
         <h2 class="font-semibold">Maak een notitie</h2>
         <Form :note="note" @submit="handleSubmit" />
     </div>

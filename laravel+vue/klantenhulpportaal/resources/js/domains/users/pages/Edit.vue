@@ -1,5 +1,5 @@
 <template>
-    <div class="mx-auto max-w-xl">
+    <div class="formPage">
         <Form :user="user" @submit="handleSubmit"></Form>
     </div>
 </template>

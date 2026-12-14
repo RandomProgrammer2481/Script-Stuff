@@ -1,7 +1,7 @@
 <template>
-<div class="min-h-screen bg-gray-50">
+<div class="appShell">
 
-    <RouterView class="p-4" />
+    <RouterView class="appMain" />
 
 </div>
 </template>

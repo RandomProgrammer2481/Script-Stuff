@@ -1,8 +1,8 @@
 <template>
-    <div class="mx-auto max-w-md space-y-4">
-        <h2 class="text-lg font-semibold">
+    <div class="pageNarrow">
+        <h2>
             Log In of
-            <RouterLink :to="{name: 'auth.register'}" class="font-normal text-gray-500 underline hover:text-gray-900">Registreer</RouterLink>
+            <RouterLink :to="{name: 'auth.register'}" class="mutedLink">Registreer</RouterLink>
         </h2>
         <LoginForm :credentials="credentials" @submit="handleSubmit" />
     </div>

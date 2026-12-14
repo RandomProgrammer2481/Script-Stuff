@@ -1,27 +1,25 @@
 <template>
-    <div class="mx-auto max-w-md rounded border border-gray-300 bg-white p-6 text-sm shadow-sm">
-        <h1 v-if="loading" class="text-gray-500">Laden...</h1>
-        <div v-else class="space-y-4">
-            <form @submit.prevent="handleSubmit" class="space-y-4">
-                <div class="space-y-1">
-                    <label class="block font-medium">Nieuw Wachtwood:</label>
-                    <input v-model="request.password" type="password" required
-                        class="w-full rounded border border-gray-300 px-3 py-2 focus:border-gray-500 focus:outline-none">
+    <div class="authCard">
+        <h1 v-if="loading" class="mutedText">Laden...</h1>
+        <div v-else class="sectionStack">
+            <form @submit.prevent="handleSubmit" class="sectionStack">
+                <div class="formGroup">
+                    <label>Nieuw Wachtwood:</label>
+                    <input v-model="request.password" type="password" required>
                 </div>
-                <div class="space-y-1">
-                    <label class="block font-medium">Wachtwoord bevestigen:</label>
-                    <input v-model="request.password_confirmation" type="password" required
-                        class="w-full rounded border border-gray-300 px-3 py-2 focus:border-gray-500 focus:outline-none">
+                <div class="formGroup">
+                    <label>Wachtwoord bevestigen:</label>
+                    <input v-model="request.password_confirmation" type="password" required>
                 </div>
-                <div class="flex justify-end">
-                    <button type="submit" class="rounded border border-gray-300 bg-gray-100 px-4 py-2 hover:bg-gray-200">
+                <div class="formActions">
+                    <button type="submit">
                         Reset Wachtwoord
                     </button>
                 </div>
             </form>
 
             <div v-if="error">
-                <h1 class="font-medium text-red-700">{{ error }}</h1>
+                <h1 class="errorText">{{ error }}</h1>
             </div>
         </div>
     </div>

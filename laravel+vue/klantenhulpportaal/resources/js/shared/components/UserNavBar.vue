@@ -1,7 +1,7 @@
 <template>
   <nav>
     <RouterLink :to="{ name: 'tickets.index' }">Tickets</RouterLink>
-    <LogoutButton class="ml-auto"></LogoutButton>
+    <LogoutButton class="navEnd"></LogoutButton>
   </nav>
 </template>
 

@@ -1,5 +1,5 @@
 <template>
-    <div class="flex flex-wrap gap-x-6 gap-y-4 self-start lg:col-span-2">
+    <div class="ticketTabs">
             <input type="radio" name="ticket-tab" id="tab-reacties" class="peer/reacties sr-only" checked>
             <input v-if="isAdmin" type="radio" name="ticket-tab" id="tab-notes" class="peer/notes sr-only">
 
@@ -13,12 +13,12 @@
                 Notes
             </label>
 
-            <div class="hidden w-full space-y-4 peer-checked/reacties:block">
+            <div class="tabPanel peer-checked/reacties:block">
                 <ReactionCreate v-if="isAdmin"></ReactionCreate>
                 <ReactionIndex :ticket-id="ticket_id"></ReactionIndex>
             </div>
 
-            <div v-if="isAdmin" class="hidden w-full space-y-4 peer-checked/notes:block">
+            <div v-if="isAdmin" class="tabPanel peer-checked/notes:block">
                 <NoteCreate :ticket-id="ticket_id"></NoteCreate>
                 <NoteIndex :ticket-id="ticket_id"></NoteIndex>
             </div>

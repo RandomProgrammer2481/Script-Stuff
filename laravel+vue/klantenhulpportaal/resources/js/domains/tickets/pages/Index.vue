@@ -1,8 +1,8 @@
 <template>
-    <div class="flex flex-col w-full gap-3">
+    <div class="pageSection">
 
         <!-- Header -->
-        <div class="flex items-center justify-between">
+        <div class="pageHeader">
             <h1>
                 Alle Tickets
             </h1>
@@ -13,9 +13,9 @@
         </div>
 
         <!-- Table -->
-        <div class="overflow-x-auto">
+        <div class="tableWrap">
             <table>
-                <thead class="bg-gray-100">
+                <thead>
                     <tr>
                         <th>ID</th>
                         <th>Titel</th>
@@ -63,7 +63,7 @@
                     
                     <!-- Empty state -->
                     <tr v-if="!tickets">
-                        <td colspan="8">
+                        <td colspan="8" class="emptyState">
                             Geen tickets gevonden.
                         </td>
                     </tr>

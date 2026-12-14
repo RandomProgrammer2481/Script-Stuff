@@ -1,6 +1,6 @@
 <template>
-    <div class="mx-auto max-w-md space-y-4">
-        <h2 class="text-lg font-semibold">Register</h2>
+    <div class="pageNarrow">
+        <h2>Register</h2>
         <RegisterForm :user="user" @submit="handleSubmit" />
     </div>
 </template>

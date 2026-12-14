@@ -1,15 +1,16 @@
 <template>
-    <div class="flex flex-col w-full gap-3">
+    <div class="pageSection">
 
         <!-- Header -->
-        <div class="flex items-center justify-between">
+        <div class="pageHeader">
             <h1>
                 Alle Gebruikers
             </h1>
         </div>
 
+        <div class="tableWrap">
         <table>
-            <thead class="bg-gray-100">
+            <thead>
                 <tr>
                     <th>Voornaam</th>
                     <th>Achternaam</th>
@@ -28,14 +29,15 @@
                     <td>{{ user.is_admin? "Admin": "Gebruiker" }}</td>
                     <td>{{ user.phone_number }}</td>
                     <td>
-                        <div class="flex gap-2">
+                        <div class="rowActions">
                             <button @click="router.push({name: 'users.edit', params: { id: user.id } })">Edit</button>
-                            <button @click="userStore.actions.delete(user.id)">Verwijderen</button>
+                            <button class="dangerButton" @click="userStore.actions.delete(user.id)">Verwijderen</button>
                         </div>
                     </td>
                 </tr>
             </tbody>
         </table>
+        </div>
     </div>
 </template>
 <script setup lang="ts">

@@ -1,11 +1,11 @@
-<template>
-    <div class="mx-auto max-w-md">
-        <div class="space-y-2 rounded border border-amber-300 bg-amber-50 p-6 text-sm shadow-sm">
-            <h1 class="text-2xl font-semibold">Verifiëer uw email.</h1>
+﻿<template>
+    <div class="pageNarrow">
+        <div class="noticeCard">
+            <h1 class="noticeTitle">Verifieer uw email.</h1>
             <p>Om in te loggen op deze website dient u zich te verifiëren</p>
             <p>Check alstublieft uw email om zich te verifiëren</p>
-            <p>Als u geen email otvangen heeft kunt u die verzenden door op de knop hieronder te klikken</p>
-            <button  @click="postRequest('/email/verification-notification', '')">Verzend email</button>
+            <p>Als u geen email ontvangen heeft kunt u die verzenden door op de knop hieronder te klikken</p>
+            <button @click="postRequest('/email/verification-notification', '')">Verzend email</button>
         </div>
     </div>
 </template>

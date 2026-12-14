@@ -121,6 +121,147 @@
         @apply space-y-2 rounded border border-gray-300 bg-white p-4 text-sm shadow-sm;
     }
 
+    .appShell {
+        @apply min-h-screen bg-gray-50;
+    }
+
+    .appMain {
+        @apply p-4;
+    }
+
+    .pageSection {
+        @apply flex w-full flex-col gap-3;
+    }
+
+    .tableWrap {
+        @apply overflow-x-auto;
+    }
+
+    .formPage {
+        @apply mx-auto max-w-xl space-y-4;
+    }
+
+    .formCard {
+        @apply w-full space-y-4 rounded border border-gray-300 bg-white p-6 text-sm shadow-sm;
+    }
+
+    .authCard {
+        @apply mx-auto max-w-md space-y-4 rounded border border-gray-300 bg-white p-6 text-sm shadow-sm;
+    }
+
+    .formGrid2 {
+        @apply grid grid-cols-2 gap-4;
+    }
+
+    .rowActions {
+        @apply flex gap-2;
+    }
+
+    .headerActions {
+        @apply ml-auto flex gap-2;
+    }
+
+    .inlineCheck {
+        @apply flex items-center gap-2;
+    }
+
+    .navEnd {
+        @apply ml-auto;
+    }
+
+    .sectionStack {
+        @apply space-y-4;
+    }
+
+    .pageNarrow {
+        @apply mx-auto max-w-md space-y-4;
+    }
+
+    .noticeCard {
+        @apply space-y-2 rounded border border-amber-300 bg-amber-50 p-6 text-sm shadow-sm;
+    }
+
+    .noticeTitle {
+        @apply text-2xl font-semibold;
+    }
+
+    .errorPage {
+        @apply mx-auto max-w-xl py-16 text-center;
+    }
+
+    .errorTitle {
+        @apply text-2xl font-semibold text-gray-800;
+    }
+
+    .mutedLink {
+        @apply font-normal text-gray-500;
+    }
+
+    .mutedText {
+        @apply text-gray-500;
+    }
+
+    .errorText {
+        @apply font-medium text-red-700;
+    }
+
+    .preWrap {
+        @apply whitespace-pre-wrap;
+    }
+
+    /* Ticket detail */
+    .ticketShowLayout {
+        @apply mx-auto grid max-w-5xl gap-6 text-sm lg:grid-cols-3;
+    }
+
+    .ticketMainCard {
+        @apply space-y-4 self-start rounded border border-gray-300 bg-white p-6 shadow-sm lg:col-span-2;
+    }
+
+    .ticketMainHeader {
+        @apply flex items-start gap-4;
+    }
+
+    .ticketTitle {
+        @apply text-2xl font-semibold;
+    }
+
+    .ticketBody {
+        @apply whitespace-pre-wrap border-t border-gray-300 pt-4;
+    }
+
+    .ticketSidebar {
+        @apply space-y-4 self-start rounded border border-gray-300 bg-white p-4 shadow-sm lg:col-start-3 lg:row-span-2 lg:row-start-1;
+    }
+
+    .sidebarSection {
+        @apply space-y-1;
+    }
+
+    .sidebarDivider {
+        @apply space-y-1 border-t border-gray-300 pt-4;
+    }
+
+    .ticketTabs {
+        @apply flex flex-wrap gap-x-6 gap-y-4 self-start lg:col-span-2;
+    }
+
+    .tabPanel {
+        @apply hidden w-full space-y-4;
+    }
+
+    .panelCard {
+        @apply space-y-2 rounded border border-gray-300 bg-white p-4 text-sm shadow-sm;
+    }
+
+    .cardMeta {
+        @apply font-medium text-gray-500;
+    }
+
+    .stackSm {
+        @apply space-y-2;
+    }
+
     /* Forms */
     .formGroup {
         @apply space-y-1;

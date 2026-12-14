@@ -1,51 +1,44 @@
 <template>
-    <form @submit.prevent="handleSubmit"
-        class="w-full space-y-4 rounded border border-gray-300 bg-white p-6 text-sm shadow-sm">
-        <div class="grid grid-cols-2 gap-4">
-            <div class="space-y-1">
-                <label class="block font-medium">Voornaam</label>
-                <input v-model="form.first_name" type="text" required
-                    class="w-full rounded border border-gray-300 px-3 py-2 focus:border-gray-500 focus:outline-none">
+    <form @submit.prevent="handleSubmit" class="formCard">
+        <div class="formGrid2">
+            <div class="formGroup">
+                <label>Voornaam</label>
+                <input v-model="form.first_name" type="text" required>
             </div>
-            <div class="space-y-1">
-                <label class="block font-medium">Achternaam</label>
-                <input v-model="form.last_name" type="text" required
-                    class="w-full rounded border border-gray-300 px-3 py-2 focus:border-gray-500 focus:outline-none">
+            <div class="formGroup">
+                <label>Achternaam</label>
+                <input v-model="form.last_name" type="text" required>
             </div>
         </div>
 
-        <div class="space-y-1">
-            <label class="block font-medium">Email</label>
-            <input v-model="form.email" type="email" required
-                class="w-full rounded border border-gray-300 px-3 py-2 focus:border-gray-500 focus:outline-none">
+        <div class="formGroup">
+            <label>Email</label>
+            <input v-model="form.email" type="email" required>
         </div>
 
-        <div class="space-y-1">
-            <label class="block font-medium">Telefoonnummer</label>
-            <input v-model="form.phone_number" type="tel" required
-                class="w-full rounded border border-gray-300 px-3 py-2 focus:border-gray-500 focus:outline-none">
+        <div class="formGroup">
+            <label>Telefoonnummer</label>
+            <input v-model="form.phone_number" type="tel" required>
         </div>
 
-        <div class="grid grid-cols-2 gap-4">
-            <div class="space-y-1">
-                <label class="block font-medium">Wachtwoord</label>
-                <input v-model="form.password" type="password" required
-                    class="w-full rounded border border-gray-300 px-3 py-2 focus:border-gray-500 focus:outline-none">
+        <div class="formGrid2">
+            <div class="formGroup">
+                <label>Wachtwoord</label>
+                <input v-model="form.password" type="password" required>
             </div>
-            <div class="space-y-1">
-                <label class="block font-medium">Bevestig Wachtwoord</label>
-                <input v-model="form.password_confirmation" type="password" required
-                    class="w-full rounded border border-gray-300 px-3 py-2 focus:border-gray-500 focus:outline-none">
+            <div class="formGroup">
+                <label>Bevestig Wachtwoord</label>
+                <input v-model="form.password_confirmation" type="password" required>
             </div>
         </div>
 
-        <div class="flex justify-end">
-            <button type="submit" class="rounded border border-gray-300 bg-gray-100 px-4 py-2 hover:bg-gray-200">
-                Opslaan.
+        <div class="formActions">
+            <button type="submit">
+                Opslaan
             </button>
         </div>
 
-        <div class="font-medium text-red-700" v-if="getMessage">
+        <div class="errorText" v-if="getMessage">
             {{ getMessage }}
         </div>
     </form>

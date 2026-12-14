@@ -1,9 +1,9 @@
 <template>
-    <div class="flex flex-col w-full gap-3">
+    <div class="pageSection">
 
         <!-- Header -->
-        <div class="flex items-center justify-between">
-            <h1 class="text-xl font-bold text-gray-800">
+        <div class="pageHeader">
+            <h1>
                 Alle categorieen
             </h1>
 
@@ -13,8 +13,9 @@
         </div>
 
 
+    <div class="tableWrap">
     <table>
-        <thead class="bg-gray-100">
+        <thead>
             <tr>
                 <th>Id</th>
                 <th>Titel</th>
@@ -26,11 +27,11 @@
                 <td>{{ category.id }}</td>
                 <td>{{ category.title }}</td>
                 <td>
-                    <div class="flex gap-2">
+                    <div class="rowActions">
                         <button @click="router.push({ name: 'categories.edit', params: { id: category.id } })">
                             Edit
                         </button>
-                        <button @click="categoryStore.actions.delete(category.id)">
+                        <button class="dangerButton" @click="categoryStore.actions.delete(category.id)">
                             Verwijderen
                         </button>
                     </div>
@@ -38,12 +39,13 @@
             </tr>
             <!-- Empty state -->
             <tr v-if="!categories">
-                <td colspan="8">
+                <td colspan="3" class="emptyState">
                         Geen categorieen gevonden.
                 </td>
             </tr>
         </tbody>
     </table>
+    </div>
 </div>
 </template>
 <script setup lang="ts">

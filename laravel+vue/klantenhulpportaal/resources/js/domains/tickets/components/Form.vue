@@ -1,21 +1,21 @@
 <template>
-    <form class="bordered" @submit.prevent="handleSubmit">
-        <div class="space-y-1">
-            <label class="block font-medium">Titel:</label>
+    <form class="formCard" @submit.prevent="handleSubmit">
+        <div class="formGroup">
+            <label>Titel:</label>
             <input v-model="ticket.title" type="text" required/>
         </div>
 
-        <div class="space-y-1">
-            <label class="block font-medium">Categories:</label>
+        <div class="formGroup">
+            <label>Categories:</label>
             <multiselect v-model="ticket.category_ids" mode="tags" :options="options"></multiselect>
         </div>
 
-        <div class="space-y-1">
-            <label class="block font-medium">Beschrijf het probleem:</label>
-            <textarea rows="8" class="inputs" v-model="ticket.body" required></textarea>
+        <div class="formGroup">
+            <label>Beschrijf het probleem:</label>
+            <textarea rows="8" v-model="ticket.body" required></textarea>
         </div>
 
-        <div class="flex justify-end">
+        <div class="formActions">
             <button type="submit">Opslaan</button>
         </div>
     </form>
