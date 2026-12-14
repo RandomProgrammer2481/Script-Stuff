@@ -19,13 +19,12 @@
 
 
 <script setup lang="ts">
-import { ref } from 'vue';
+import { onMounted, ref } from 'vue';
 import { Reaction, reactionStore } from '../store';
 import Form from './Form.vue';
-import { getUser } from '../../users/store';
+import { getUser, userStore } from '../../users/store';
 
 const props = defineProps<{ reaction: Reaction }>();
-
 const editing = ref(false);
 
 const handleSubmit = async (data: Reaction) => {
@@ -37,4 +36,7 @@ const handleDelete = () => {
     reactionStore.actions.delete(props.reaction.id)
 }
 
+onMounted(async() => {
+    await userStore.actions.fetchById(props.reaction.user_id)
+})
 </script>

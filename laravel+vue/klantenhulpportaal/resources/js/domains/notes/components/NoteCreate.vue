@@ -19,5 +19,4 @@ const note: Note = {} as Note
 const handleSubmit = (data: Note) => {
     noteStore.actions.create(ticket_id.value, data)
 }
-
 </script>
