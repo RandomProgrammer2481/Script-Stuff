@@ -23,7 +23,8 @@ export const ticketStore = {
     setters: {...baseTicketStore.setters},
     actions: {...baseTicketStore.actions,
         assign: async (ticketId: number, assignee_id: number) => {
-            const { data } = await patchRequest(`tickets/${ticketId}/assignee`, assignee_id)
+            const assignee = {'assignee_id' : assignee_id}
+            const { data } = await patchRequest(`tickets/${ticketId}/assignee`, assignee)
             if (!data) return;
             baseTicketStore.setters.set(data);
         },

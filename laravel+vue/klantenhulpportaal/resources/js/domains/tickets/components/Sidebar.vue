@@ -50,7 +50,7 @@
 </template>
 
 <script setup lang="ts">
-import { computed, ref, watch } from 'vue'
+import { computed, onMounted, ref, watch } from 'vue'
 import { Category, categoryStore } from '../../categories/store'
 import { Status, statusStore } from '../../statuses/store'
 import { userStore } from '../../users/store'
@@ -91,5 +91,9 @@ watch(
     (status_id) => { selectedStatusId.value = status_id ?? null },
     { immediate: true }
 )
+
+onMounted(async () => {
+    isAdmin.value === true? await userStore.actions.fetchAdmins() : null
+})
 
 </script>

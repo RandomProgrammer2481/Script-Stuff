@@ -47,8 +47,8 @@
                         <td>{{ status(ticket.status_id)?.title}}</td>
 
                         <td>
-                            {{ ticket.creator.first_name ?? 'Verwijderd'}}
-                            {{ ticket.creator.last_name ?? ''}}
+                            {{ ticket.creator?.first_name ?? 'Verwijderd'}}
+                            {{ ticket.creator?.last_name ?? ''}}
                         </td>
 
                         <td>{{formatDate(ticket.created_at)}}</td>

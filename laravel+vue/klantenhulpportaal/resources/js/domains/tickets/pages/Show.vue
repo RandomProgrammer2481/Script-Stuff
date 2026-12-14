@@ -55,7 +55,6 @@ onMounted( async () => {
     } 
     finally {
         await Promise.allSettled([
-            isAdmin.value === true? userStore.actions.fetchAdmins() : null,
             categoryStore.actions.fetchAll(),
             statusStore.actions.fetchAll()
         ])
