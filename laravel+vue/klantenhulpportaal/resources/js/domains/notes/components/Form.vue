@@ -14,10 +14,10 @@ import { Ref, ref } from 'vue';
 import { Note } from '../store';
 
 const emit = defineEmits(["submit"])
+
 const props = defineProps<{note: Partial<Note>}>()
-const note: Ref = ref({...props.note})
 
-
+const note: Ref<Partial<Note>> = ref({...props.note})
 
 const handleSubmit = () => {
     emit("submit", note.value)

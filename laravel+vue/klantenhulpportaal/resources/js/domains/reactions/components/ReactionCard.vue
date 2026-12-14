@@ -1,10 +1,15 @@
 <template>
-    <div class="space-y-2 rounded border border-gray-300 bg-white p-4 text-sm shadow-sm">
-        <p class="font-medium text-gray-500">{{ reaction?.user.first_name ?? 'Verwijderd' }} reageerde:</p>
+    <div class="card">
+        <p class="font-medium text-gray-500">
+            {{ getUser(reaction?.user_id)?.first_name ?? 'Verwijderd'}} reactionerde:
+        </p>
+        
         <Form v-if="editing" :reaction="reaction" @submit="handleSubmit"></Form>
+        
         <div v-else class="space-y-2">
             <p class="whitespace-pre-wrap">{{ reaction?.body }}</p>
-            <div v-if="isAdmin" class="flex gap-2">
+            
+            <div class="flex gap-2">
                 <button @click="editing = true">Edit</button>
                 <button @click="handleDelete">Delete</button>
             </div>
@@ -17,12 +22,11 @@
 import { ref } from 'vue';
 import { Reaction, reactionStore } from '../store';
 import Form from './Form.vue';
-import { auth } from '../../auth/store';
+import { getUser } from '../../users/store';
 
 const props = defineProps<{ reaction: Reaction }>();
-const editing = ref(false);
 
-const {isAdmin} = auth()
+const editing = ref(false);
 
 const handleSubmit = async (data: Reaction) => {
     await reactionStore.actions.update(props.reaction.id, data);

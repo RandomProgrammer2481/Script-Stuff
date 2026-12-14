@@ -1,19 +1,16 @@
 import { computed } from "vue";
 import { storeModuleFactory } from "../../services/store.ts";
-import { getRequest, patchRequest, postRequest } from "../../services/http/index.js";
-import { User } from "../users/store.js";
-import { Ticket } from "../tickets/store.js";
+import { getRequest, postRequest } from "../../services/http/index.js";
+
 
 export interface Reaction {
     'id': number,
     'body': string,
-    'user': User,
+    'user_id': number,
     'created_at': Date,
     'updated_at': Date
-    'ticket': Ticket
+    'ticket_id': number
 }
-
-
 
 const baseReactionStore = storeModuleFactory<Reaction>("reactions")
 
@@ -24,7 +21,7 @@ export const reactionStore = {
 
         getByTicketId: (ticketId: number) => computed(() => 
             Object.values(baseReactionStore.getters.all.value)
-            .filter(reaction => reaction.ticket.id === ticketId))
+            .filter(reaction => reaction.ticket_id === ticketId))
     },
     actions: {
         ...baseReactionStore.actions,
